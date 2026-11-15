@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install New Family Check-In Helper</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css?family=Open+Sans:400,600,700&amp;display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #062133;
+    --teal: #1B4758;
+    --teal-2: #1a4759;
+    --cyan: #00BDD6;
+    --ink: #302e2d;
+    --heading: #3e3e3e;
+    --muted: #525252;
+    --line: #e0e0e0;
+    --soft: #f5f5f5;
+    --wash: #E8F4F6;
+    --ok: #1e8449;
+    --footer: #353535;
+    --footer-bar: #242424;
+    --logo-gray: #a2a2a3;
+    --radius: 15px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Open Sans", Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    background: #fff;
+    line-height: 1.6;
+    font-size: 17px;
+  }
+  a { color: var(--teal-2); }
+  a:hover { color: var(--navy); }
+
+  .site-header {
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+  .site-header .bar {
+    max-width: 840px;
+    margin: 0 auto;
+    padding: 14px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .site-header img {
+    display: block;
+    width: 180px;
+    height: auto;
+  }
+  .site-header .tag {
+    margin: 0;
+    color: var(--heading);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    text-align: right;
+  }
+
+  main { max-width: 840px; margin: 0 auto; padding: 36px 22px 28px; }
+
+  .hero-block { text-align: center; margin: 8px 0 36px; }
+  h1 {
+    font-family: "Open Sans", Helvetica, Arial, sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--navy);
+    margin: 0 0 10px;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+  }
+  .lede {
+    margin: 0 auto 8px;
+    max-width: 36em;
+    color: var(--muted);
+    font-size: 18px;
+  }
+  .where {
+    margin: 16px auto 0;
+    max-width: 34em;
+    font-size: 15px;
+    color: var(--teal);
+    background: var(--wash);
+    border-radius: 10px;
+    padding: 10px 14px;
+  }
+
+  .download-wrap { text-align: center; margin: 28px 0 8px; }
+  a.download {
+    display: inline-block;
+    background: var(--navy);
+    color: #fff;
+    text-decoration: none;
+    padding: 18px 36px;
+    border-radius: var(--radius);
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.2;
+    border: 1px solid transparent;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    box-shadow: 0 2px 8px rgba(6, 33, 51, 0.2);
+  }
+  a.download:hover, a.download:focus {
+    background: var(--teal-2);
+    color: #fff;
+    outline: none;
+  }
+  a.download .arrow { display: inline-block; margin-right: 8px; }
+  .dl-note { margin: 12px 0 0; font-size: 14px; color: var(--muted); }
+
+  section {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 24px 26px 26px;
+    margin: 20px 0;
+  }
+  h2 {
+    font-family: "Open Sans", Helvetica, Arial, sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--heading);
+    margin: 0 0 18px;
+    text-align: left;
+  }
+
+  .step {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 18px 0;
+    border-top: 1px solid var(--line);
+  }
+  .step:first-of-type { border-top: 0; padding-top: 0; }
+  .step-copy { min-width: 0; }
+  .step-kicker {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .n {
+    display: inline-flex;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--teal);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    margin-top: 1px;
+  }
+  .step h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--navy);
+    margin: 0 0 8px;
+    letter-spacing: 0;
+    text-transform: none;
+    line-height: 1.35;
+    text-align: left;
+  }
+  .step p, .step li { margin: 0 0 8px; }
+  .step p:last-child, .step ul:last-child { margin-bottom: 0; }
+  .step ul { margin: 8px 0 0; padding-left: 20px; }
+  .step li { margin: 4px 0; }
+  .folder-name {
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: 14px;
+    background: var(--soft);
+    border-radius: 3px;
+    padding: 0 2px;
+    word-break: break-word;
+  }
+
+  .addr-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-top: 12px;
+  }
+  .addr {
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: 15px;
+    background: var(--soft);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 8px 12px;
+  }
+  button.copy {
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    color: #fff;
+    background: var(--teal);
+    border: 0;
+    border-radius: var(--radius);
+    padding: 10px 16px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  button.copy:hover, button.copy:focus { background: var(--navy); outline: none; }
+  .copied { color: var(--ok); font-size: 14px; font-weight: 600; }
+
+  /* CSS illustrations */
+  .illo {
+    background: var(--soft);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 18px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 110px;
+  }
+  .illo svg { display: block; max-width: 100%; height: auto; }
+
+  .how ol { margin: 0; padding-left: 22px; }
+  .how li { margin: 8px 0; }
+
+  .note {
+    background: #fffaf0;
+    border: 1px solid #f1d9a6;
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 15px;
+    color: #5b4a1f;
+    margin: 20px 0 0;
+  }
+  .note strong { color: var(--navy); }
+
+  .site-footer {
+    background: var(--footer);
+    color: #fff;
+    text-align: center;
+    margin-top: 20px;
+  }
+  .site-footer .inner { padding: 32px 22px 28px; }
+  .site-footer .name { font-weight: 600; letter-spacing: 0.04em; margin: 0 0 6px; }
+  .site-footer p { margin: 0; font-size: 14px; color: #e0e0e0; }
+  .site-footer a { color: #fff; }
+  .site-footer a:hover { color: var(--logo-gray); }
+  .footer-bar {
+    background: var(--footer-bar);
+    color: #888;
+    font-size: 12px;
+    padding: 14px 22px 18px;
+    text-align: center;
+  }
+
+  @media (max-width: 519px) {
+    .site-header img { width: 140px; }
+    .site-header .tag { font-size: 11px; letter-spacing: 1px; }
+    h1 { font-size: 28px; }
+  }
+  @media (min-width: 720px) {
+    h1 { font-size: 36px; }
+    .step {
+      grid-template-columns: 1fr 240px;
+      align-items: center;
+      gap: 24px;
+    }
+    .illo { min-height: 130px; }
+  }
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="bar">
+      <img src="logo.svg" width="180" height="54" alt="The Met — Metropolitan Bible Church">
+      <p class="tag">Check-in volunteers</p>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero-block">
+      <h1>New Family Check-In Helper</h1>
+      <p class="lede">Registers a whole new family in Planning Center Check-Ins with one click.</p>
+      <p class="where">Open this page in Chrome on the check-in computer (Windows or Mac), then follow the steps below. It takes about a minute.</p>
+    </div>
+
+    <div class="download-wrap">
+      <a class="download" href="https://github.com/mikematta/new-family-helper/raw/main/New-Family-Helper-Extension.zip">
+        <span class="arrow" aria-hidden="true">↓</span>Download the helper
+      </a>
+      <p class="dl-note">Version 1.4.1 · a zip file for Google Chrome</p>
+    </div>
+
+    <section>
+      <h2>Install (one time)</h2>
+
+      <div class="step">
+        <div class="step-copy">
+          <div class="step-kicker">
+            <span class="n">1</span>
+            <div>
+              <h3>Download, then unzip</h3>
+              <p>Click the download button above. Then unzip the file:</p>
+              <ul>
+                <li><strong>Windows:</strong> right-click the file in Downloads and choose <strong>Extract All</strong>.</li>
+                <li><strong>Mac:</strong> double-click the file.</li>
+              </ul>
+              <p>Move the unzipped folder somewhere it will stay, such as Documents. Chrome needs this folder to keep existing, so don’t leave it in Downloads if that folder gets cleared.</p>
+            </div>
+          </div>
+        </div>
+        <div class="illo" aria-hidden="true">
+          <svg viewBox="0 0 220 110" width="220" height="110" xmlns="http://www.w3.org/2000/svg">
+            <rect x="18" y="36" width="70" height="54" rx="6" fill="#fff" stroke="#1B4758" stroke-width="2"/>
+            <path d="M18 50h70" stroke="#1B4758" stroke-width="2"/>
+            <rect x="18" y="36" width="28" height="14" rx="3" fill="#1B4758"/>
+            <text x="53" y="76" text-anchor="middle" font-size="11" font-family="Open Sans, Helvetica, Arial, sans-serif" fill="#062133" font-weight="700">.zip</text>
+            <path d="M100 64 h18" stroke="#00BDD6" stroke-width="3" stroke-linecap="round"/>
+            <path d="M112 56 l10 8 -10 8" fill="none" stroke="#00BDD6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="128" y="28" width="76" height="62" rx="6" fill="#fff" stroke="#1B4758" stroke-width="2"/>
+            <path d="M128 44h50c4 0 6-8 14-8h12v8" fill="#E8F4F6" stroke="#1B4758" stroke-width="2"/>
+            <rect x="140" y="58" width="36" height="5" rx="2" fill="#00BDD6"/>
+            <rect x="140" y="68" width="50" height="4" rx="2" fill="#c4c4c4"/>
+            <rect x="140" y="76" width="44" height="4" rx="2" fill="#c4c4c4"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-copy">
+          <div class="step-kicker">
+            <span class="n">2</span>
+            <div>
+              <h3>Open Chrome’s extensions page</h3>
+              <p>In Chrome, click the address bar, paste this, and press Enter. (Chrome can’t make this a clickable link, so use the copy button.)</p>
+              <div class="addr-row">
+                <code class="addr" id="extUrl">chrome://extensions</code>
+                <button type="button" class="copy" id="copyBtn">Copy address</button>
+                <span class="copied" id="copied" hidden>Copied</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="illo" aria-hidden="true">
+          <svg viewBox="0 0 220 110" width="220" height="110" xmlns="http://www.w3.org/2000/svg">
+            <rect x="10" y="28" width="200" height="54" rx="12" fill="#fff" stroke="#c4c4c4" stroke-width="2"/>
+            <circle cx="28" cy="55" r="7" fill="#c11010"/>
+            <circle cx="48" cy="55" r="7" fill="#e0b000"/>
+            <circle cx="68" cy="55" r="7" fill="#1e8449"/>
+            <rect x="86" y="42" width="112" height="26" rx="13" fill="#f5f5f5" stroke="#e0e0e0"/>
+            <text x="142" y="59" text-anchor="middle" font-size="8.5" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#062133">chrome://extensions</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-copy">
+          <div class="step-kicker">
+            <span class="n">3</span>
+            <div>
+              <h3>Turn on Developer mode</h3>
+              <p>Look for the <strong>Developer mode</strong> switch in the top right of that page, and turn it on.</p>
+            </div>
+          </div>
+        </div>
+        <div class="illo" aria-hidden="true">
+          <svg viewBox="0 0 220 110" width="220" height="110" xmlns="http://www.w3.org/2000/svg">
+            <text x="18" y="60" font-size="13" font-family="Open Sans, Helvetica, Arial, sans-serif" fill="#3e3e3e" font-weight="600">Developer mode</text>
+            <rect x="148" y="40" width="56" height="30" rx="15" fill="#1B4758"/>
+            <circle cx="186" cy="55" r="12" fill="#fff"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-copy">
+          <div class="step-kicker">
+            <span class="n">4</span>
+            <div>
+              <h3>Load the unzipped folder</h3>
+              <p>Click <strong>Load unpacked</strong>, then choose the folder named <span class="folder-name">New-Family-Helper-Extension-v1.4.1</span>. That is the folder that contains <span class="folder-name">manifest.json</span>. If you see a folder inside a folder, pick the inner one with that file.</p>
+            </div>
+          </div>
+        </div>
+        <div class="illo" aria-hidden="true">
+          <svg viewBox="0 0 220 110" width="220" height="110" xmlns="http://www.w3.org/2000/svg">
+            <rect x="16" y="36" width="92" height="32" rx="8" fill="#062133"/>
+            <text x="62" y="56" text-anchor="middle" font-size="10" font-family="Open Sans, Helvetica, Arial, sans-serif" fill="#fff" font-weight="600">Load unpacked</text>
+            <rect x="124" y="28" width="82" height="58" rx="6" fill="#fff" stroke="#1B4758" stroke-width="2"/>
+            <path d="M124 44h54c4 0 6-8 14-8h14v8" fill="#E8F4F6" stroke="#1B4758" stroke-width="2"/>
+            <text x="165" y="68" text-anchor="middle" font-size="7" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#062133">…Extension-v1.4.1</text>
+            <text x="165" y="80" text-anchor="middle" font-size="6.5" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#525252">manifest.json</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-copy">
+          <div class="step-kicker">
+            <span class="n">5</span>
+            <div>
+              <h3>Pin the button to Chrome’s toolbar</h3>
+              <p>Click the puzzle-piece icon in Chrome’s toolbar, find <strong>New Family Check-In Helper</strong>, and click the pin so the button stays visible.</p>
+            </div>
+          </div>
+        </div>
+        <div class="illo" aria-hidden="true">
+          <svg viewBox="0 0 220 110" width="220" height="110" xmlns="http://www.w3.org/2000/svg">
+            <rect x="20" y="24" width="180" height="62" rx="10" fill="#fff" stroke="#e0e0e0" stroke-width="2"/>
+            <rect x="32" y="38" width="28" height="28" rx="8" fill="#1B4758"/>
+            <circle cx="43" cy="55" r="5.5" fill="#fff"/>
+            <circle cx="51" cy="49" r="3.5" fill="#fff"/>
+            <text x="72" y="56" font-size="9" font-family="Open Sans, Helvetica, Arial, sans-serif" fill="#062133" font-weight="600">New Family Helper</text>
+            <g transform="translate(170 36)">
+              <path d="M10 2c3.6 0 6.5 2.9 6.5 6.5 0 4.8-6.5 13.5-6.5 13.5S3.5 13.3 3.5 8.5C3.5 4.9 6.4 2 10 2z" fill="#1B4758"/>
+              <circle cx="10" cy="8.5" r="2.2" fill="#fff"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="how">
+      <h2>How to use it</h2>
+      <ol>
+        <li>Sign in to Planning Center in Chrome, the way you usually do at the check-in desk.</li>
+        <li>Click the <strong>New Family</strong> button in the toolbar. The family form opens on its own.</li>
+        <li>Fill in the family and click <strong>Create family</strong>.</li>
+      </ol>
+    </section>
+
+    <section class="how">
+      <h2>Updating later</h2>
+      <p>When the form shows a “new version” banner, or the toolbar icon shows <strong>UP</strong>, come back to this page and download again.</p>
+      <ol>
+        <li>Unzip the new file and replace the old folder with the new one (keep it in the same place, such as Documents).</li>
+        <li>Open <code class="folder-name">chrome://extensions</code>.</li>
+        <li>Find <strong>New Family Check-In Helper</strong> and click the reload arrow. If you don’t see a reload arrow, remove the extension and use <strong>Load unpacked</strong> again, choosing the new folder.</li>
+      </ol>
+    </section>
+
+    <p class="note"><strong>A note about a Chrome warning.</strong> After you turn on Developer mode, Chrome may show a “developer mode extensions” message when it starts. That is normal for this kind of install. Click Keep, or close the message.</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">
+      <p class="name">The Metropolitan Bible Church</p>
+      <p>For check-in volunteers · New Family Check-In Helper v1.4.1</p>
+    </div>
+    <div class="footer-bar">Install this only on church check-in computers that already use Planning Center.</div>
+  </footer>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('copyBtn');
+      var copied = document.getElementById('copied');
+      var text = 'chrome://extensions';
+      function showCopied() {
+        copied.hidden = false;
+        window.setTimeout(function () { copied.hidden = true; }, 2000);
+      }
+      function fallbackCopy() {
+        var input = document.createElement('textarea');
+        input.value = text;
+        input.setAttribute('readonly', '');
+        input.style.position = 'absolute';
+        input.style.left = '-9999px';
+        document.body.appendChild(input);
+        input.select();
+        try { document.execCommand('copy'); showCopied(); } catch (e) {}
+        document.body.removeChild(input);
+      }
+      btn.addEventListener('click', function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(showCopied).catch(fallbackCopy);
+        } else {
+          fallbackCopy();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

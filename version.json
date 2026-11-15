@@ -1,5 +1,5 @@
 {
-  "version": "1.4.0",
-  "notes": "First Chrome extension release: open the family form with one click after you are signed in.",
+  "version": "1.4.1",
+  "notes": "New look matching The Met's website. No change to how it works.",
   "download": "https://github.com/mikematta/new-family-helper/raw/main/New-Family-Helper-Extension.zip"
 }

@@ -1,16 +1,21 @@
 # New Family Check-In Helper (Chrome extension)
 
-Register a whole new family in Planning Center Check-Ins from a single form. This is the one-click version of the helper: after you are signed in, click the purple New Family button in Chrome’s toolbar and the form opens on its own.
+Register a whole new family in Planning Center Check-Ins from a single form. This is the one-click version of the helper: after you are signed in, click the New Family button in Chrome’s toolbar and the form opens on its own.
 
 You do **not** need the Chrome Web Store for this. It is an unpacked extension you install once on each check-in computer.
 
 ## Install (one time, about a minute)
 
+The easiest way to install on a check-in computer is the [install page](index.html). Share that page over WhatsApp; it has a download button and numbered steps. Once GitHub Pages is on for this repo, that page will also be at https://mikematta.github.io/new-family-helper/.
+
+Or follow the steps here:
+
+
 1. If you received a zip file, unzip it. You should have a folder that contains `manifest.json`, `form.js`, and an `icons` folder. Keep that folder somewhere it will not be deleted, such as the computer’s Documents folder.
 2. In Chrome, open a new tab and type `chrome://extensions` in the address bar. Press Enter.
 3. Turn on **Developer mode** (the switch in the top right).
 4. Click **Load unpacked** and choose the folder from step 1. (You can also drag the folder onto the extensions page.)
-5. Pin it: click the puzzle-piece icon to the right of Chrome’s address bar, find **New Family Check-In Helper**, and click the pin. A purple people icon appears on the toolbar.
+5. Pin it: click the puzzle-piece icon to the right of Chrome’s address bar, find **New Family Check-In Helper**, and click the pin. A navy people icon appears on the toolbar.
 
 That’s it. Leave Developer mode on; Chrome needs it for unpacked extensions.
 
@@ -26,7 +31,7 @@ If you are already signed in, that is a single click. If you are signed out, sig
 
 ## Update to a new version
 
-When a new version is ready, the form will show a purple banner at the top (and the toolbar icon may show an **UP** badge). Nothing updates itself; that is a Chrome rule for this kind of install.
+When a new version is ready, the form will show a banner at the top (and the toolbar icon may show an **UP** badge). Nothing updates itself; that is a Chrome rule for this kind of install.
 
 1. Download the new zip and unzip it.
 2. Replace the old folder’s contents with the new files (or unzip over the same folder). The folder path Chrome already loaded should stay the same.
@@ -37,7 +42,7 @@ If Reload is missing, click **Remove**, then **Load unpacked** and choose the ne
 
 ## For the person who publishes a new version (Mike)
 
-1. Change the version in two places, using the same number: `manifest.json` (`"version": "1.4.0"`) and `form.js` (`var VERSION = '1.4.0';`).
+1. Change the version in two places, using the same number: `manifest.json` (`"version": "1.4.1"`) and `form.js` (`var VERSION = '1.4.1';`).
 2. Edit `version.json` in this folder: set `"version"` to that same number, write a short `"notes"` sentence, and put a download link in `"download"` (or leave it blank).
 3. Upload `version.json` to the host URL in `config.js`. Until that URL is set to a real file, the “new version” banner will not appear, which is fine.
 4. Zip the extension folder and share it with the team. Volunteers follow **Update to a new version** above.
