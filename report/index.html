@@ -6,266 +6,459 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Kids Check-In Report · The Met</title>
 <link rel="icon" href="../logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,600,700&amp;display=swap" rel="stylesheet">
 <style>
-  :root{--navy:#062133;--teal:#1B4758;--ink:#302e2d;--muted:#525252;--line:#e0e0e0;--wash:#E8F4F6;--warn-bg:#fdf1e4;--warn:#8a4b0f}
-  *{box-sizing:border-box}
-  body{margin:0;font-family:"Open Sans",Helvetica,Arial,sans-serif;color:var(--ink);background:#f4f6f7;line-height:1.55;font-size:16px}
-  header{background:#fff;border-bottom:1px solid var(--line)}
-  header .bar{max-width:820px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-  header img{width:140px;display:block}
-  header span{color:var(--muted);font-size:14px;border-left:1px solid var(--line);padding-left:14px}
-  main{max-width:820px;margin:0 auto;padding:20px 18px 40px}
-  h1{color:var(--navy);font-size:26px;margin:4px 0 6px;line-height:1.2}
-  h2{color:var(--navy);font-size:19px;margin:26px 0 8px}
-  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:14px 0}
-  .gate{max-width:420px;margin:40px auto}
-  label{display:block;font-weight:600;margin:12px 0 6px}
-  label:first-of-type{margin-top:0}
-  input{width:100%;font:inherit;font-size:17px;padding:12px;border:1px solid #c5d3d8;border-radius:10px}
-  button,.bm{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:10px;font:inherit;font-weight:700;border:0;cursor:pointer;text-decoration:none}
-  button{background:var(--teal);color:#fff;margin-top:12px;width:100%}
-  button:disabled{opacity:.65;cursor:wait}
-  .err{color:#b42318;font-size:14px;min-height:20px;margin:8px 0 0}
-  .ok{color:#1e8449;font-size:14px;margin:8px 0 0}
-  .bm{background:var(--warn-bg);color:var(--warn);border:2px dashed #e8c9a0;font-size:17px;cursor:grab}
-  .step{display:flex;gap:12px;margin:10px 0}.step b.n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px}
-  textarea{width:100%;min-height:120px;font:12px/1.35 ui-monospace,Menlo,monospace;border:1px solid #c5d3d8;border-radius:10px;padding:8px;word-break:break-all}
-  .copy,button.sec{width:auto;background:#fff;color:var(--teal);border:1px solid #c5d3d8;min-height:44px;margin-top:8px;margin-right:8px}
-  .row-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-  .row-btns button,.row-btns a.btn{flex:1 1 140px;width:auto;margin-top:0;text-align:center}
-  a.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:10px;font:inherit;font-weight:700;border:1px solid #c5d3d8;background:#fff;color:var(--teal);text-decoration:none}
-  details{border-top:1px solid var(--line);padding:10px 0}details summary{font-weight:700;color:var(--teal);cursor:pointer;min-height:36px;display:flex;align-items:center}
-  .note{background:var(--wash);border-radius:10px;padding:10px 14px;font-size:14px}
-  .small{font-size:13px;color:var(--muted)}
-  .chg{background:none;border:0;color:var(--teal);font:inherit;font-weight:700;padding:0;margin:12px 0 0;width:auto;min-height:44px;text-decoration:underline;text-underline-offset:2px;cursor:pointer;display:inline}
-  ol.howto{padding-left:22px;margin:10px 0}ol.howto li{margin:8px 0}
-  [hidden]{display:none!important}
-  @media(max-width:480px){header span{border-left:0;padding-left:0}h1{font-size:22px}.gate{margin:16px auto}}
+  :root {
+    --navy: #062133;
+    --teal: #1B4758;
+    --teal-2: #1a4759;
+    --ink: #302e2d;
+    --heading: #3e3e3e;
+    --muted: #525252;
+    --line: #e0e0e0;
+    --wash: #E8F4F6;
+    --warn-bg: #fdf1e4;
+    --warn: #8a4b0f;
+    --ok: #1e8449;
+    --red: #b42318;
+    --red-bg: #fdecea;
+    --grey-tag: #6b6b6b;
+    --grey-bg: #f0f0f0;
+    --footer: #353535;
+    --footer-bar: #242424;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Open Sans", Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    background: #f4f6f7;
+    line-height: 1.55;
+    font-size: 17px;
+  }
+  a { color: var(--teal-2); }
+  a:hover { color: var(--navy); }
+
+  .site-header {
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+  .site-header .bar {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .site-header img { display: block; width: 140px; height: auto; }
+  .site-header .tag {
+    margin: 0;
+    color: var(--heading);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    text-align: right;
+  }
+
+  main { max-width: 720px; margin: 0 auto; padding: 22px 18px 36px; }
+  h1 {
+    color: var(--navy);
+    font-size: 28px;
+    font-weight: 700;
+    margin: 4px 0 10px;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+  }
+  .lede { margin: 0 0 22px; color: var(--muted); font-size: 17px; }
+  h2 {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    color: var(--heading);
+    margin: 0 0 14px;
+  }
+  .card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 20px 20px 22px;
+    margin: 0 0 16px;
+  }
+
+  .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 56px;
+    padding: 12px 20px;
+    border-radius: 12px;
+    font: inherit;
+    font-weight: 700;
+    font-size: 18px;
+    border: 0;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+  }
+  .btn-primary { background: var(--navy); color: #fff; box-shadow: 0 2px 8px rgba(6, 33, 51, 0.2); }
+  .btn-primary:hover, .btn-primary:focus { background: var(--teal-2); color: #fff; outline: none; }
+  .btn-primary.is-copied { background: var(--ok); box-shadow: none; }
+  .btn-secondary { background: var(--teal); color: #fff; }
+  .btn-secondary:hover, .btn-secondary:focus { background: var(--navy); color: #fff; outline: none; }
+  .status { min-height: 1.4em; margin: 10px 0 0; font-size: 15px; font-weight: 600; color: var(--ok); }
+  .status.is-error { color: var(--warn); }
+  .show-code {
+    background: none;
+    border: 0;
+    color: var(--teal);
+    font: inherit;
+    font-weight: 700;
+    font-size: 15px;
+    padding: 8px 0;
+    margin: 4px 0 0;
+    min-height: 44px;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .codebox { margin-top: 10px; }
+  .codebox textarea {
+    width: 100%;
+    min-height: 110px;
+    font: 13px/1.4 ui-monospace, Menlo, Consolas, monospace;
+    border: 1px solid #c5d3d8;
+    border-radius: 10px;
+    padding: 10px;
+    word-break: break-all;
+    background: #fafcfd;
+    color: var(--ink);
+  }
+
+  .tabs {
+    display: flex;
+    gap: 6px;
+    margin: 18px 0 14px;
+    padding: 4px;
+    background: var(--wash);
+    border-radius: 12px;
+  }
+  .tabs button {
+    flex: 1;
+    min-height: 44px;
+    border: 0;
+    background: transparent;
+    color: var(--teal);
+    font: inherit;
+    font-weight: 700;
+    font-size: 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    padding: 8px 6px;
+  }
+  .tabs button[aria-selected="true"] { background: #fff; color: var(--navy); box-shadow: 0 1px 3px rgba(6, 33, 51, 0.12); }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .panel h3 { margin: 16px 0 8px; font-size: 16px; color: var(--navy); }
+  .panel h3:first-child { margin-top: 0; }
+  ol { margin: 0; padding-left: 22px; }
+  ol li { margin: 8px 0; }
+  .important {
+    background: var(--warn-bg);
+    color: var(--warn);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 15px;
+    margin: 12px 0 0;
+  }
+  .note {
+    background: var(--wash);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 15px;
+    margin: 12px 0 0;
+    color: var(--ink);
+  }
+  .small { font-size: 14px; color: var(--muted); }
+
+  .legend { list-style: none; margin: 0; padding: 0; }
+  .legend li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 0;
+    border-top: 1px solid var(--line);
+  }
+  .legend li:first-child { border-top: 0; padding-top: 0; }
+  .swatch { flex: none; margin-top: 2px; }
+  .tag {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+    line-height: 1.4;
+  }
+  .tag-new { background: var(--warn-bg); color: var(--warn); }
+  .tag-out { background: var(--grey-bg); color: var(--grey-tag); font-weight: 600; }
+  .tag-red { background: var(--red-bg); color: var(--red); }
+  .struck { text-decoration: line-through; color: #888; font-weight: 600; }
+  .svc { display: inline-flex; gap: 6px; }
+  .svc span {
+    display: inline-block;
+    background: var(--teal);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 8px;
+  }
+  .svc span.off { background: #d9e3e6; color: var(--teal); }
+
+  .site-footer { background: var(--footer); color: #fff; text-align: center; margin-top: 8px; }
+  .site-footer .inner { padding: 24px 18px 20px; }
+  .site-footer .name { font-weight: 600; letter-spacing: 0.04em; margin: 0 0 6px; }
+  .site-footer p { margin: 0; font-size: 14px; color: #e0e0e0; }
+  .footer-bar {
+    background: var(--footer-bar);
+    color: #888;
+    font-size: 12px;
+    padding: 12px 18px 16px;
+    text-align: center;
+  }
+
+  @media (max-width: 480px) {
+    .site-header img { width: 120px; }
+    .site-header .tag { font-size: 11px; letter-spacing: 0.8px; }
+    h1 { font-size: 24px; }
+    .btn { font-size: 17px; }
+  }
 </style>
 </head>
 <body>
-<header><div class="bar"><img src="../logo.svg" alt="The Met"><span>MetKids · Kids Check-In Report</span></div></header>
-<main>
-  <section class="card gate" id="gate">
+  <header class="site-header">
+    <div class="bar">
+      <img src="../logo.svg" width="140" height="42" alt="The Met — Metropolitan Bible Church">
+      <p class="tag">MetKids · Kids Report</p>
+    </div>
+  </header>
+
+  <main>
     <h1>Kids Check-In Report</h1>
-    <p class="small">For MetKids team members. Enter the team password.</p>
-    <form id="gf">
-      <label for="pw">Password</label>
-      <input id="pw" type="password" autocomplete="current-password" autofocus>
-      <button type="submit" id="gb">Continue</button>
-      <p class="err" id="ge"></p>
-    </form>
-    <button type="button" class="chg" id="chg1">Change password</button>
-  </section>
+    <p class="lede">A live Sunday view of who’s checked in to each classroom, new registrations, and teachers who haven’t checked in yet. It refreshes every minute. You need to be signed in to Planning Center Check-Ins.</p>
 
-  <section id="content" hidden>
-    <h1>Kids Check-In Report</h1>
-    <p>A live view of who is checked in to each MetKids classroom for one service, with <b style="background:var(--warn-bg);color:var(--warn);padding:0 6px;border-radius:5px"><span id="tagex">New registration · Dec 6</span></b> on kids registered today, and a red flag on assigned teachers who haven't checked in. It refreshes itself every minute.</p>
-    <div class="note"><b>Using Chrome?</b> Use the New Family Check-In Helper extension instead: right-click its toolbar button and choose <b>Open kids check-in report</b>, or open the helper and tap <b>Kids report</b>.</div>
-
-    <h2>1. Sign in to Planning Center first</h2>
-    <div class="card">
-      <p style="margin-top:0">Open <a href="https://check-ins.planningcenteronline.com/" target="_blank" rel="noopener">check-ins.planningcenteronline.com</a> and sign in with your own Planning Center account. The report only shows what <b>your</b> account is allowed to see in Check-Ins (rooms and kids) and Registrations (teacher assignments). Nothing is saved or sent anywhere else, and it never changes anything in Planning Center.</p>
-    </div>
-
-    <h2>2. Add the “Kids Report” bookmark (once)</h2>
-    <div class="card">
-      <div class="step"><b class="n">A</b><div><b>Computer (Safari, Edge, Firefox, Chrome):</b> show the bookmarks bar, then drag this button onto it:<br><br><a class="bm" id="bm" href="#">⭐ Kids Report</a></div></div>
-      <details><summary>iPhone / iPad (Safari)</summary>
-        <ol><li>Tap <b>Copy code</b> below.</li><li>Bookmark this page (Share → Add Bookmark), name it <b>Kids Report</b>, save.</li><li>Open Bookmarks → Edit → tap <b>Kids Report</b> → replace the address with the copied code → Done.</li></ol>
-      </details>
-      <details><summary>Android (Chrome or Samsung Internet)</summary>
-        <ol><li>Tap <b>Copy code</b> below, then bookmark this page and name it <b>Kids Report</b>.</li><li>Edit the bookmark and paste the code as its URL.</li><li>To use it, type <b>Kids Report</b> in the address bar on the Check-Ins page and tap the bookmark suggestion.</li></ol>
-      </details>
-      <details><summary>Copy the code instead</summary>
-        <textarea id="code" readonly></textarea><br><button type="button" class="copy" id="cp">Copy code</button> <span class="small" id="cps"></span>
-      </details>
-    </div>
-
-    <h2>3. Each Sunday</h2>
-    <div class="card">
-      <ol style="margin:0;padding-left:20px">
-        <li>Open <a href="https://check-ins.planningcenteronline.com/" target="_blank" rel="noopener">Planning Center Check-Ins</a> (signed in).</li>
-        <li>Tap the <b>Kids Report</b> bookmark. The report opens over the page and picks the service that's on now.</li>
-        <li>Switch between <b>9:00</b> and <b>11:00</b> at the top. Close with <b>×</b>.</li>
-      </ol>
-      <p class="small">If it says to sign in, your Planning Center session ended. Sign in again and tap the bookmark. If teachers don't show, your account doesn't have Registrations access; rooms and kids still work.</p>
-    </div>
-    <p class="small">To change the password for this page (for example, to match the Planning Center password on the shared tablets), use <button type="button" class="chg" id="chg2">Change password</button>. It copies a new password file and walks you through pasting it on GitHub.</p>
-    <p class="small">Report version 1.6.0 · bookmark size 36.9 KB</p>
-  </section>
-
-  <section class="card gate" id="change" hidden>
-    <h1>Change password</h1>
-    <p class="small">This updates the password for this hosted page, so it can match the Planning Center password on the shared tablets. <b>A long password is best.</b></p>
-    <form id="cf">
-      <label for="cur">Current password</label>
-      <input id="cur" type="password" autocomplete="current-password">
-      <label for="nw">New password</label>
-      <input id="nw" type="password" autocomplete="new-password">
-      <label for="nw2">Confirm new password</label>
-      <input id="nw2" type="password" autocomplete="new-password">
-      <button type="submit" id="cb">Create new password file</button>
-      <button type="button" class="sec" id="chback">Cancel</button>
-      <p class="err" id="ce"></p>
-    </form>
-    <div id="cdone" hidden>
-      <p class="ok">The new password file is ready. It isn’t live yet — paste it into GitHub and commit.</p>
-      <ol class="howto">
-        <li>In the GitHub editor tab that just opened, <b>select all</b> (the current file).</li>
-        <li><b>Paste</b> to replace it. The new file was copied to your clipboard.</li>
-        <li>Click <b>Commit changes</b>. The new password works within about 1–2 minutes after GitHub Pages updates.</li>
-      </ol>
-      <p class="small">If the editor didn’t open or the copy didn’t work, use the buttons below, or copy the text and open the editor yourself.</p>
-      <label for="locktxt">New password file</label>
-      <textarea id="locktxt" readonly></textarea>
-      <div class="row-btns">
-        <button type="button" class="copy" id="cplock">Copy file</button>
-        <a class="btn" id="ghedit" href="https://github.com/mikematta/new-family-helper/edit/main/report/lock.json" target="_blank" rel="noopener">Open GitHub editor</a>
+    <section class="card">
+      <h2>1. Save this bookmark (once)</h2>
+      <button type="button" class="btn btn-primary" id="copyBtn">Copy bookmark code</button>
+      <p class="status" id="copyStatus" role="status" aria-live="polite"></p>
+      <button type="button" class="show-code" id="showCode">Show the code</button>
+      <div class="codebox" id="codeBox" hidden>
+        <label class="small" for="code">Paste this into your bookmark’s URL field</label>
+        <textarea id="code" readonly></textarea>
       </div>
-      <p class="small" id="cps2"></p>
-      <button type="button" class="sec" id="chdone">Done</button>
+
+      <div class="tabs" role="tablist" aria-label="Choose your device">
+        <button type="button" role="tab" id="tab-android" aria-controls="panel-android" aria-selected="false">Android</button>
+        <button type="button" role="tab" id="tab-iphone" aria-controls="panel-iphone" aria-selected="false">iPhone</button>
+        <button type="button" role="tab" id="tab-computer" aria-controls="panel-computer" aria-selected="false">Computer</button>
+      </div>
+
+      <div class="panel" id="panel-android" role="tabpanel" aria-labelledby="tab-android">
+        <h3>Save the bookmark</h3>
+        <ol>
+          <li>Tap <strong>Copy bookmark code</strong> above.</li>
+          <li>Bookmark any page with the star in Chrome (this page is fine).</li>
+          <li>Open your bookmarks, find that one, and edit it.</li>
+          <li>Name it <strong>Kids Report</strong>.</li>
+          <li>Delete everything in the URL field and paste the code you copied.</li>
+        </ol>
+        <h3>Every Sunday</h3>
+        <ol>
+          <li>Open Planning Center Check-Ins and sign in.</li>
+          <li>Tap the address bar, type <strong>Kids Report</strong>, and tap the suggestion with the star.</li>
+        </ol>
+        <p class="important"><strong>It does not run from the bookmarks list.</strong> You have to type the name in the address bar and tap the starred suggestion.</p>
+      </div>
+
+      <div class="panel" id="panel-iphone" role="tabpanel" aria-labelledby="tab-iphone">
+        <h3>Save the bookmark</h3>
+        <ol>
+          <li>Tap <strong>Copy bookmark code</strong> above.</li>
+          <li>Bookmark any page in Safari (Share → Add Bookmark). This page is fine.</li>
+          <li>Open Bookmarks, tap <strong>Edit</strong>, then tap that bookmark.</li>
+          <li>Name it <strong>Kids Report</strong>.</li>
+          <li>Replace the address with the code you copied, then Done.</li>
+        </ol>
+        <h3>Every Sunday</h3>
+        <ol>
+          <li>Open Planning Center Check-Ins and sign in.</li>
+          <li>Open Bookmarks and tap <strong>Kids Report</strong>.</li>
+        </ol>
+        <p class="note">These steps follow how Safari bookmarks usually work, but we haven’t tested them on an iPhone yet. If the report doesn’t open, please let Mike know.</p>
+      </div>
+
+      <div class="panel" id="panel-computer" role="tabpanel" aria-labelledby="tab-computer">
+        <h3>Save the bookmark</h3>
+        <ol>
+          <li>Click <strong>Copy bookmark code</strong> above.</li>
+          <li>Right-click the bookmarks bar and choose <strong>Add page</strong> (or Add bookmark).</li>
+          <li>Name it <strong>Kids Report</strong>.</li>
+          <li>Paste the code as the URL, then save.</li>
+        </ol>
+        <p class="small">If you don’t see the bookmarks bar in Chrome, press Ctrl+Shift+B (Windows) or Command+Shift+B (Mac).</p>
+        <h3>Every Sunday</h3>
+        <ol>
+          <li>Open Planning Center Check-Ins and sign in.</li>
+          <li>Click <strong>Kids Report</strong> in the bookmarks bar.</li>
+        </ol>
+        <p class="note">Using Chrome? You can also use the <a href="../">New Family Check-In Helper extension</a>: right-click its toolbar button and choose <strong>Open kids check-in report</strong>.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2. Every Sunday</h2>
+      <a class="btn btn-secondary" href="https://check-ins.planningcenteronline.com" target="_blank" rel="noopener">Open Planning Center Check-Ins</a>
+      <p class="lede" style="margin:14px 0 0">Sign in, then use your <strong>Kids Report</strong> bookmark as described above for your device. Use the <strong>9:00</strong> and <strong>11:00</strong> buttons in the report to switch services.</p>
+    </section>
+
+    <section class="card">
+      <h2>What you’ll see</h2>
+      <ul class="legend">
+        <li>
+          <span class="swatch"><span class="tag tag-new" id="tagex">New registration · Dec 6</span></span>
+          <span>A child registered today.</span>
+        </li>
+        <li>
+          <span class="swatch"><span class="struck">Alex M.</span> <span class="tag tag-out">checked out</span></span>
+          <span>Already checked out — they stay on the list but aren’t counted.</span>
+        </li>
+        <li>
+          <span class="swatch"><span class="tag tag-red">not checked in</span></span>
+          <span>A teacher assigned to that class hasn’t checked in.</span>
+        </li>
+        <li>
+          <span class="swatch"><span class="svc"><span>9:00</span><span class="off">11:00</span></span></span>
+          <span>Switch between the morning services. The list refreshes every minute.</span>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">
+      <p class="name">The Metropolitan Bible Church</p>
+      <p>For MetKids team members · Kids Check-In Report</p>
     </div>
-  </section>
-</main>
-<script>
-(function () {
-  var CODE = "javascript:(function()%7B!function(e)%7B%22use strict%22%3Bif(!e.NFHReport)%7Bvar t%3D%22America%2FToronto%22%2Cn%3D%7BeventMatch%3A%2FMetKids Sundays%2Fi%2Csignups%3A%7B%229%3A00%22%3A%223758513%22%2C%2211%3A00%22%3A%223758527%22%7D%2ChideRooms%3A%2Fcheck%5B%5Cs-%5D%3Fin volunteer%7Csupport volunteer%7Chelper%7Cparent%7Cvisitor%2Fi%2CrefreshMs%3A6e4%2CcacheMs%3A6e5%2CmaxConcurrent%3A4%2CmaxPer20s%3A80%7D%2Cr%3D%22Sign in to Planning Center with an account that has Check-Ins (and Registrations) access%2C then refresh.%22%2Ci%3Dnew Intl.DateTimeFormat(%22en-CA%22%2C%7BtimeZone%3At%2Cyear%3A%22numeric%22%2Cmonth%3A%222-digit%22%2Cday%3A%222-digit%22%7D)%2Co%3Dnew Intl.DateTimeFormat(%22en-US%22%2C%7BtimeZone%3At%2Chour%3A%22numeric%22%2Cminute%3A%222-digit%22%7D)%2Ca%3Dnew Intl.DateTimeFormat(%22en-US%22%2C%7BtimeZone%3At%2Cmonth%3A%22short%22%2Cday%3A%22numeric%22%7D)%2Cs%3Dnew Intl.DateTimeFormat(%22en-US%22%2C%7BtimeZone%3At%2Cweekday%3A%22long%22%2Cmonth%3A%22long%22%2Cday%3A%22numeric%22%2Cyear%3A%22numeric%22%7D)%3Be.NFHReport%3D%7Bmount%3Afunction(t)%7Bvar i%3D(t%3Dt%7C%7C%7B%7D).document%7C%7Ce.document%2Ca%3Dt.now%7C%7Cfunction()%7Breturn new Date%7D%2Cd%3Dvoid 0!%3D%3Dt.storage%3Ft.storage%3Afunction()%7Btry%7Breturn e.sessionStorage%7Dcatch(e)%7Breturn null%7D%7D()%2Cf%3Dt.api%7C%7Cw(%7Bfetch%3At.fetch%2Cprefer%3At.prefer%2Cbases%3At.bases%2CsameOrigin%3At.sameOrigin%7D)%2Cp%3Dt.loader%7C%7Ck(f%2C%7Bnow%3Aa%7D)%2Ch%3Di.getElementById(%22nfh-report-host%22)%3Bif(h)%7Bif(h.__nfh)return h.style.display%3D%22%22%2Ch.__nfh.refresh()%2Ch.__nfh%3Bh.remove()%7Dif(%22overlay%22%3D%3D%3Dt.mode%26%26i.head%26%26!i.querySelector('meta%5Bname%3D%22viewport%22%5D'))%7Bvar g%3Di.createElement(%22meta%22)%3Bg.name%3D%22viewport%22%2Cg.content%3D%22width%3Ddevice-width%2C initial-scale%3D1%22%2Ci.head.appendChild(g)%7Dvar m%3Di.createElement(%22div%22)%3Bm.id%3D%22nfh-report-host%22%2C(t.container%7C%7Ci.body).appendChild(m)%3Bvar v%3Dm.attachShadow(%7Bmode%3A%22open%22%7D)%2Cx%3D%22overlay%22%3D%3D%3Dt.mode%3Bv.innerHTML%3D'%3Cstyle%3E%3Ahost%7Ball%3Ainitial%7D*%7Bbox-sizing%3Aborder-box%7D%5Bhidden%5D%7Bdisplay%3Anone!important%7D.wrap%7Bfont-family%3A%22Open Sans%22%2CHelvetica%2CArial%2Csans-serif%3Bcolor%3A%23302e2d%3Bbackground%3A%23f4f6f7%3Bfont-size%3A15px%3Bline-height%3A1.4%3Bmin-height%3A100%25%3B-webkit-text-size-adjust%3A100%25%7D.ov%7Bposition%3Afixed%3Binset%3A0%3Boverflow%3Aauto%3B-webkit-overflow-scrolling%3Atouch%3Bz-index%3A2147483647%7D.page%7Bmax-width%3A1240px%3Bmargin%3A0 auto%3Bpadding%3A12px 14px 24px%7D.top%7Bdisplay%3Aflex%3Balign-items%3Acenter%3Bjustify-content%3Aspace-between%3Bgap%3A10px 14px%3Bflex-wrap%3Awrap%3Bbackground%3A%23fff%3Bborder%3A1px solid %23e0e0e0%3Bborder-radius%3A12px%3Bpadding%3A10px 14px%7D.brand%7Bdisplay%3Aflex%3Balign-items%3Acenter%3Bgap%3A12px%3Bmin-width%3A0%7D.logo%7Bwidth%3A120px%3Bheight%3Aauto%3Bflex%3Anone%3Bdisplay%3Ablock%7Dh1%7Bmargin%3A0%3Bfont-size%3A19px%3Bfont-weight%3A700%3Bcolor%3A%23062133%3Bline-height%3A1.15%7D.meta%7Bmargin%3A3px 0 0%3Bcolor%3A%23525252%3Bfont-size%3A13px%7D.ctl%7Bdisplay%3Aflex%3Balign-items%3Acenter%3Bgap%3A8px%3Bflex-wrap%3Awrap%7D.seg%7Bdisplay%3Ainline-flex%3Bborder%3A1px solid %23c5d3d8%3Bborder-radius%3A10px%3Boverflow%3Ahidden%7D.seg button%7Bborder%3A0%3Bbackground%3A%23fff%3Bcolor%3A%231B4758%3Bfont%3Ainherit%3Bfont-weight%3A700%3Bfont-size%3A15px%3Bmin-width%3A64px%3Bmin-height%3A44px%3Bpadding%3A0 14px%3Bcursor%3Apointer%7D.seg button%2Bbutton%7Bborder-left%3A1px solid %23c5d3d8%7D.seg button.on%7Bbackground%3A%231B4758%3Bcolor%3A%23fff%7D.live%7Bdisplay%3Ainline-flex%3Balign-items%3Acenter%3Bgap%3A6px%3Bbackground%3A%23e8f6ec%3Bcolor%3A%231e8449%3Bfont-weight%3A700%3Bfont-size%3A12px%3Bpadding%3A4px 10px%3Bborder-radius%3A20px%3Bwhite-space%3Anowrap%7D.live i%7Bwidth%3A7px%3Bheight%3A7px%3Bborder-radius%3A50%25%3Bbackground%3A%231e8449%3Bdisplay%3Ainline-block%7D.live.warn%7Bbackground%3A%23fff3c4%3Bcolor%3A%237a5a00%7D.live.warn i%7Bbackground%3A%23c48a1a%7D.live.busy i%7Banimation%3Ap 1s infinite%7D%40keyframes p%7B50%25%7Bopacity%3A.3%7D%7D.btn%7Bborder%3A1px solid %23c5d3d8%3Bbackground%3A%23fff%3Bcolor%3A%23062133%3Bfont%3Ainherit%3Bfont-size%3A14px%3Bfont-weight%3A600%3Bmin-height%3A44px%3Bpadding%3A0 14px%3Bborder-radius%3A10px%3Bcursor%3Apointer%7D.btn%3Ahover%7Bbackground%3A%23E8F4F6%7D.x%7Bfont-size%3A24px%3Bline-height%3A1%3Bmin-width%3A44px%3Bpadding%3A0%7D.sum%7Bdisplay%3Aflex%3Bjustify-content%3Aspace-between%3Balign-items%3Acenter%3Bgap%3A8px 16px%3Bflex-wrap%3Awrap%3Bmargin%3A10px 2px 8px%3Bfont-size%3A14px%3Bcolor%3A%23525252%7D.sum b%7Bcolor%3A%23062133%3Bfont-size%3A16px%7D.sum .al%2C.sum .al b%7Bcolor%3A%23b42318%7D.sum .mu%7Bcolor%3A%238a9099%7D.lg%7Bdisplay%3Aflex%3Bgap%3A12px%3Bflex-wrap%3Awrap%3Bfont-size%3A12px%7D.sw%7Bdisplay%3Ainline-block%3Bwidth%3A11px%3Bheight%3A11px%3Bborder-radius%3A3px%3Bmargin-right%3A4px%3Bvertical-align%3A-1px%7D.sw.n%7Bbackground%3A%23fdf1e4%3Bborder%3A1px solid %23e8c9a0%7D.sw.c%7Bbackground%3A%23fff%3Bborder%3A1px solid %23c9ced4%7D.sw.o%7Bbackground%3A%23fdecea%3Bborder%3A1px solid %23f0b0ab%7D.sw.k%7Bbackground%3A%23f1f2f4%3Bborder%3A1px solid %23d5d9de%7D.note%7Bbackground%3A%23fff8e6%3Bborder%3A1px solid %23f0c36d%3Bborder-radius%3A10px%3Bpadding%3A9px 12px%3Bfont-size%3A13px%3Bmargin%3A0 0 10px%7D.grid%7Bdisplay%3Agrid%3Bgrid-template-columns%3Arepeat(auto-fill%2Cminmax(290px%2C1fr))%3Bgap%3A10px%3Balign-items%3Astart%7D.card%7Bbackground%3A%23fff%3Bborder%3A1px solid %23e0e0e0%3Bborder-radius%3A12px%3Bpadding%3A10px 12px 10px%3Bmin-width%3A0%7D.ch%7Bdisplay%3Aflex%3Bjustify-content%3Aspace-between%3Balign-items%3Aflex-start%3Bgap%3A8px%7D.ch h2%7Bmargin%3A0%3Bfont-size%3A16px%3Bcolor%3A%23062133%3Bfont-weight%3A700%3Bline-height%3A1.25%7D.rm%7Bfont-size%3A12px%3Bcolor%3A%23525252%7D.tt%7Bdisplay%3Aflex%3Bflex-wrap%3Awrap%3Bgap%3A4px%3Bjustify-content%3Aflex-end%3Bmax-width%3A62%25%7D.t%7Bfont-size%3A12px%3Bfont-weight%3A600%3Bborder-radius%3A10px%3Bpadding%3A2px 8px%3Bwhite-space%3Anowrap%3Bborder%3A1px solid%7D.t.in%7Bbackground%3A%23e8f6ec%3Bcolor%3A%23146c36%3Bborder-color%3A%23bfe0c8%7D.t.other%7Bbackground%3A%23e8f6ec%3Bcolor%3A%23146c36%3Bborder-color%3A%23bfe0c8%7D.t.out%7Bbackground%3A%23fdecea%3Bcolor%3A%23b42318%3Bborder-color%3A%23f0b0ab%3Bfont-weight%3A700%7D.t.h%7Bbackground%3A%23f1f2f4%3Bcolor%3A%23555b68%3Bborder-color%3A%23dfe2e6%3Bfont-weight%3A600%7D.t.hint%7Bbackground%3A%23f1f2f4%3Bcolor%3A%23555b68%3Bborder-color%3A%23dfe2e6%3Bfont-weight%3A400%7D.cnt%7Bfont-size%3A12px%3Bcolor%3A%23525252%3Bmargin%3A4px 0 6px%7D.cnt b%7Bcolor%3A%23062133%3Bfont-size%3A14px%7D.cnt .mu%7Bcolor%3A%238a9099%7D.kids%7Blist-style%3Anone%3Bmargin%3A0%3Bpadding%3A0%7D.kids li%7Bdisplay%3Aflex%3Bflex-wrap%3Awrap%3Balign-items%3Acenter%3Bgap%3A2px 8px%3Bpadding%3A5px 7px%3Bborder-radius%3A6px%3Bfont-size%3A15px%3Bline-height%3A1.3%7D.kids li%2Bli%7Bborder-top%3A1px solid %23f0f2f4%7D.kids li.new%7Bbackground%3A%23fdf1e4%3Bcolor%3A%238a4b0f%3Bfont-weight%3A600%3Bborder-top-color%3Atransparent%7D.kids li.out%7Bcolor%3A%239aa0a8%7D.kids li.out .nm%7Btext-decoration%3Aline-through%7D.kids li.new.out%7Bbackground%3A%23f6f1ea%3Bcolor%3A%23a89a8a%7D.co%7Bfont-size%3A10px%3Bfont-weight%3A600%3Bbackground%3A%23f1f2f4%3Bcolor%3A%238a9099%3Bborder%3A1px solid %23e1e4e8%3Bpadding%3A1px 7px%3Bborder-radius%3A9px%3Bwhite-space%3Anowrap%7D.badge%7Bfont-size%3A10px%3Bfont-weight%3A700%3Bletter-spacing%3A.02em%3Bbackground%3A%238a4b0f%3Bcolor%3A%23fff%3Bpadding%3A2px 7px%3Bborder-radius%3A9px%3Bwhite-space%3Anowrap%7D.empty%7Bfont-size%3A13px%3Bcolor%3A%239aa0a8%3Bfont-style%3Aitalic%3Bpadding%3A4px 7px%7Ddetails.vr%7Bmargin-top%3A14px%7Ddetails.vr summary%7Bcursor%3Apointer%3Bfont-weight%3A700%3Bcolor%3A%231B4758%3Bmin-height%3A44px%3Bdisplay%3Aflex%3Balign-items%3Acenter%3Bfont-size%3A14px%7Ddetails.vr .grid%7Bmargin-top%3A6px%7D.msg%7Bbackground%3A%23fff%3Bborder%3A1px solid %23e0e0e0%3Bborder-radius%3A12px%3Bpadding%3A22px%3Bmargin-top%3A12px%3Btext-align%3Acenter%3Bfont-size%3A15px%7D.msg a%7Bcolor%3A%231a4759%3Bfont-weight%3A700%7D%40media(max-width%3A560px)%7B.page%7Bpadding%3A8px 8px 20px%7D.top%7Bpadding%3A10px%7D.logo%7Bwidth%3A96px%7Dh1%7Bfont-size%3A17px%7D.ctl%7Bwidth%3A100%25%7D.seg%7Bflex%3A1 1 100%25%7D.seg button%7Bflex%3A1%7D.live%7Bflex%3A1%3Bjustify-content%3Acenter%7D.tt%7Bmax-width%3A100%25%3Bjustify-content%3Aflex-start%7D.ch%7Bflex-direction%3Acolumn%3Bgap%3A4px%7D.lg%7Bfont-size%3A11px%7D%7D%40media print%7B.ov%7Bposition%3Astatic%7D.btn%2C.x%7Bdisplay%3Anone%7D%7D%3C%2Fstyle%3E%3Cdiv class%3D%22wrap'%2B(x%3F%22 ov%22%3A%22%22)%2B'%22 id%3D%22sc%22%3E%3Cdiv class%3D%22page%22%3E%3Cheader class%3D%22top%22%3E%3Cdiv class%3D%22brand%22%3E%3Csvg class%3D%22logo%22 xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22 viewBox%3D%220 0 522.53 155.54%22 role%3D%22img%22 aria-label%3D%22The Met%22%3E%3Cg fill%3D%22%23a2a2a3%22%3E%3Cpolygon points%3D%22171.33 151.65 171.33 110.76 159.73 110.76 159.73 81.64 162.83 81.64 139.84 45.9 116.85 81.64 119.95 81.64 119.95 110.76 91.23 110.76 91.23 155.54 95.11 155.54 95.11 114.64 123.84 114.64 123.84 77.95 139.84 53.08 155.84 77.95 155.84 114.64 167.45 114.64 167.45 155.54 213.26 155.54 213.26 151.65 171.33 151.65%22%2F%3E%3Cpolygon points%3D%2240.97 84.15 40.97 151.65 0 151.65 0 155.54 44.85 155.54 44.85 88.03 57.2 88.03 57.2 84.15 40.97 84.15%22%2F%3E%3C%2Fg%3E%3Cg fill%3D%22%231b4758%22%3E%3Cpath d%3D%22M67.92%2C62.5H73.2V42.8l11-18.25%2C11%2C18.25V62.5h4.65v41.17h3.88V58.61H99.15V41.72l-13-21.46V11.57H99V0H82.29V20.26l-13%2C21.46v16.9H64v96.92h3.88ZM86.18%2C3.88H95.1v3.8H86.18Z%22%2F%3E%3Cpath d%3D%22M76.44%2C51.73a7.8%2C7.8%2C0%2C1%2C0%2C7.8-7.8A7.81%2C7.81%2C0%2C0%2C0%2C76.44%2C51.73Zm11.71%2C0a3.92%2C3.92%2C0%2C1%2C1-3.92-3.92A3.92%2C3.92%2C0%2C0%2C1%2C88.15%2C51.73Z%22%2F%3E%3Cpolygon points%3D%22137.9 81.62 137.9 89.88 130.91 89.88 130.91 93.76 137.9 93.76 137.9 111.01 141.78 111.01 141.78 93.76 148.77 93.76 148.77 89.88 141.78 89.88 141.78 81.62 137.9 81.62%22%2F%3E%3Cpolygon points%3D%22215.58 109.18 233.59 109.18 233.59 155.54 237.44 155.54 237.44 109.18 255.45 109.18 255.45 105.77 215.58 105.77 215.58 109.18%22%2F%3E%3Cpolygon points%3D%22300.17 129.41 268.42 129.41 268.42 105.7 264.57 105.7 264.57 155.54 268.42 155.54 268.42 132.89 300.17 132.89 300.17 155.54 304.02 155.54 304.02 105.7 300.17 105.7 300.17 129.41%22%2F%3E%3Cpolygon points%3D%22320.55 132.18 349.74 132.18 349.74 128.69 320.55 128.69 320.55 109.33 351.16 109.33 351.16 105.7 316.77 105.7 316.77 155.54 352.02 155.54 352.02 151.83 320.55 151.83 320.55 132.18%22%2F%3E%3Cpolygon points%3D%22408.07 132.38 390.48 105.61 384.33 105.61 384.33 155.54 390.33 155.54 390.33 115.97 406.9 141.12 409.38 141.12 425.81 115.99 425.81 155.54 431.74 155.54 431.74 105.61 425.46 105.61 408.07 132.38%22%2F%3E%3Cpolygon points%3D%22447.53 133.23 475.41 133.23 475.41 127.57 447.53 127.57 447.53 111.41 476.76 111.41 476.76 105.61 441.59 105.61 441.59 155.54 477.58 155.54 477.58 149.67 447.53 149.67 447.53 133.23%22%2F%3E%3Cpolygon points%3D%22482.12 111.27 499.32 111.27 499.32 155.54 505.32 155.54 505.32 111.27 522.53 111.27 522.53 105.68 482.12 105.68 482.12 111.27%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E%3Cdiv%3E%3Ch1%3EKids Check-In Report%3C%2Fh1%3E%3Cp class%3D%22meta%22 id%3D%22meta%22%3ELoading%E2%80%A6%3C%2Fp%3E%3C%2Fdiv%3E%3C%2Fdiv%3E%3Cdiv class%3D%22ctl%22%3E%3Cdiv class%3D%22seg%22 id%3D%22seg%22 role%3D%22group%22 aria-label%3D%22Service%22%3E%3C%2Fdiv%3E%3Cspan class%3D%22live busy%22 id%3D%22live%22%3E%3Ci%3E%3C%2Fi%3E%3Cspan id%3D%22lt%22%3ELoading%E2%80%A6%3C%2Fspan%3E%3C%2Fspan%3E%3Cbutton class%3D%22btn%22 id%3D%22rf%22 type%3D%22button%22%3ERefresh%3C%2Fbutton%3E'%2B(x%3F'%3Cbutton class%3D%22btn x%22 id%3D%22cl%22 type%3D%22button%22 title%3D%22Close%22 aria-label%3D%22Close%22%3E%C3%97%3C%2Fbutton%3E'%3A%22%22)%2B'%3C%2Fdiv%3E%3C%2Fheader%3E%3Cdiv id%3D%22body%22%3E%3C%2Fdiv%3E%3C%2Fdiv%3E%3C%2Fdiv%3E'%3Bvar y%3Dfunction(e)%7Breturn v.querySelector(e)%7D%2CS%3D%7Bsvcs%3Anull%2Csel%3A%22%22%2Cmodel%3Anull%2Ctimer%3Anull%2Cbusy%3A!1%2Cseq%3A0%2CvrOpen%3A!1%2Cerr%3Anull%2ClastOk%3Anull%2Cdestroyed%3A!1%7D%3Btry%7Bvar I%3Dd%26%26JSON.parse(d.getItem(%22nfhReportSel%22)%7C%7C%22null%22)%3BI%26%26I.date%3D%3D%3Dl(a())%26%26(S.sel%3DI.label)%7Dcatch(e)%7B%7Dfunction E()%7Btry%7Bd%26%26d.setItem(%22nfhReportSel%22%2CJSON.stringify(%7Bdate%3Al(a())%2Clabel%3AS.sel%7D))%7Dcatch(e)%7B%7D%7Dfunction C()%7By(%22%23seg%22).innerHTML%3D(S.svcs%7C%7C%5B%5D).map(function(e)%7Breturn'%3Cbutton type%3D%22button%22 data-l%3D%22'%2Bb(e.label)%2B'%22 class%3D%22'%2B(e.label%3D%3D%3DS.sel%3F%22on%22%3A%22%22)%2B'%22 aria-pressed%3D%22'%2B(e.label%3D%3D%3DS.sel)%2B'%22%3E'%2Bb(e.label)%2B%22%3C%2Fbutton%3E%22%7D).join(%22%22)%7Dfunction O(e%2Ct)%7By(%22%23live%22).className%3D%22live%22%2B(e%3F%22 %22%2Be%3A%22%22)%2Cy(%22%23lt%22).textContent%3Dt%7Dfunction T(e)%7Breturn%22out%22%3D%3D%3De.status%3F'%3Cspan class%3D%22t out%22 title%3D%22Assigned%2C no volunteer check-in yet%22%3E'%2Bb(e.name)%2B%22 %C2%B7 not checked in%3C%2Fspan%3E%22%3A%22other%22%3D%3D%3De.status%3F'%3Cspan class%3D%22t other%22 title%3D%22Checked in at '%2Bb(e.where%7C%7C%22another room%22)%2B'%22%3E%E2%9C%93 '%2Bb(e.name)%2B(e.where%3F%22 (%22%2Bb(e.where)%2B%22)%22%3A%22%22)%2B%22%3C%2Fspan%3E%22%3A'%3Cspan class%3D%22t in%22%3E%E2%9C%93 '%2Bb(e.name)%2B%22%3C%2Fspan%3E%22%7Dfunction z()%7Bif(S.destroyed)return Promise.resolve()%3Bvar e%3D%2B%2BS.seq%3Breturn S.busy%3D!0%2CO(%22busy%22%2B(S.model%2C%22%22)%2CS.model%3F%22Updating%E2%80%A6%22%3A%22Loading%E2%80%A6%22)%2Cp.services().then(function(t)%7Bif(e%3D%3D%3DS.seq)%7Bif(S.svcs%3Dt%2C!t.length)return y(%22%23body%22).innerHTML%3D'%3Cdiv class%3D%22msg%22%3ENo %E2%80%9CMetKids Sundays%E2%80%9D events were found in Check-Ins.%3C%2Fdiv%3E'%2Cvoid O(%22warn%22%2C%22No events%22)%3Bt.some(function(e)%7Breturn e.label%3D%3D%3DS.sel%7D)%7C%7C(S.sel%3D_(t%2Ca())%2CE())%2CC()%3Bvar n%3Dt.filter(function(e)%7Breturn e.label%3D%3D%3DS.sel%7D)%5B0%5D%3Breturn p.report(n).then(function(t)%7Bvar n%3Be%3D%3D%3DS.seq%26%26(S.model%3Dt%2CS.err%3Dnull%2CS.lastOk%3Da()%2Cfunction()%7Bvar e%3DS.model%2Ct%3Dy(%22%23body%22)%3Bif(e)%7Bvar n%2Cr%3De.service%2Co%3D%22New registration %C2%B7 %22%2Bu(r.times%5B0%5D%3Fr.times%5B0%5D.starts_at%3Aa())%3By(%22%23meta%22).textContent%3D%22MetKids Sundays %C2%B7 %22%2B(n%3Dr.times%5B0%5D%3Fr.times%5B0%5D.starts_at%3Aa()%2Cs.format(c(n)))%2B(r.isToday%3F%22%22%3A%22 (most recent)%22)%3Bvar l%3Dx%3Fy(%22%23sc%22)%3Ai.scrollingElement%7C%7Ci.documentElement%2Cd%3Dl%3Fl.scrollTop%3A0%2Cf%3De.totals%3Bt.innerHTML%3D'%3Cdiv class%3D%22sum%22%3E%3Cdiv%3E%3Cb%3E'%2Bf.checkedIn%2B%22%3C%2Fb%3E checked in %C2%B7 %3Cb%3E%22%2Bf.newRegs%2B%22%3C%2Fb%3E new registration%22%2B(1%3D%3D%3Df.newRegs%3F%22%22%3A%22s%22)%2B(f.checkedOut%3F' %C2%B7 %3Cspan class%3D%22mu%22%3E'%2Bf.checkedOut%2B%22 checked out%3C%2Fspan%3E%22%3A%22%22)%2B(e.regOk%3F' %C2%B7 %3Cspan class%3D%22'%2B(f.teachersOut%3F%22al%22%3A%22%22)%2B'%22%3E%3Cb%3E'%2Bf.teachersOut%2B%22%3C%2Fb%3E teacher%22%2B(1%3D%3D%3Df.teachersOut%3F%22%22%3A%22s%22)%2B%22 not checked in%3C%2Fspan%3E%22%3A%22%22)%2B'%3C%2Fdiv%3E%3Cdiv class%3D%22lg%22%3E%3Cspan%3E%3Ci class%3D%22sw n%22%3E%3C%2Fi%3ENew registrations%3C%2Fspan%3E%3Cspan%3E%3Ci class%3D%22sw c%22%3E%3C%2Fi%3EChecked in%3C%2Fspan%3E%3Cspan%3E%3Ci class%3D%22sw k%22%3E%3C%2Fi%3EChecked out%3C%2Fspan%3E%3Cspan%3E%3Ci class%3D%22sw o%22%3E%3C%2Fi%3ETeacher not checked in%3C%2Fspan%3E%3C%2Fdiv%3E%3C%2Fdiv%3E'%2B(e.regOk%3F%22%22%3A'%3Cdiv class%3D%22note%22%3ETeacher assignments couldn%5C't be loaded'%2B(%22auth%22%3D%3D%3De.regReason%3F%22 (this account has no Registrations access)%22%3A%22%22)%2B%22. Showing rooms and kids only.%3C%2Fdiv%3E%22)%2B(e.rooms.length%3F'%3Cdiv class%3D%22grid%22%3E'%2Be.rooms.map(function(e)%7Breturn function(e%2Ct)%7Bvar n%3De.teachers.map(T).join(%22%22)%2Be.helpers.map(function(e)%7Breturn'%3Cspan class%3D%22t h%22 title%3D%22Youth helper%22%3E'%2B(%22out%22%3D%3D%3De.status%3F%22%22%3A%22%E2%9C%93 %22)%2Bb(e.name)%2B%22%3C%2Fspan%3E%22%7D).join(%22%22)%3Breturn!e.teachers.length%26%26e.hint%26%26(n%2B%3D'%3Cspan class%3D%22t hint%22 title%3D%22From the room name%22%3E'%2Bb(e.hint)%2B%22%3C%2Fspan%3E%22)%2C'%3Carticle class%3D%22card%22%3E%3Cdiv class%3D%22ch%22%3E%3Cdiv%3E%3Ch2%3E'%2Bb(e.cls)%2B%22%3C%2Fh2%3E%22%2B(e.room%3F'%3Cdiv class%3D%22rm%22%3ERoom '%2Bb(e.room)%2B%22%3C%2Fdiv%3E%22%3A%22%22)%2B'%3C%2Fdiv%3E%3Cdiv class%3D%22tt%22%3E'%2Bn%2B'%3C%2Fdiv%3E%3C%2Fdiv%3E%3Cdiv class%3D%22cnt%22%3E%3Cb%3E'%2Be.count%2B%22%3C%2Fb%3E checked in%22%2B(e.outCount%3F' %3Cspan class%3D%22mu%22%3E%C2%B7 '%2Be.outCount%2B%22 checked out%3C%2Fspan%3E%22%3A%22%22)%2B%22%3C%2Fdiv%3E%22%2B(e.kids.length%3F'%3Cul class%3D%22kids%22%3E'%2Be.kids.map(function(e)%7Breturn'%3Cli class%3D%22'%2B(e.isNew%3F%22new%22%3A%22%22)%2B(e.out%3F%22 out%22%3A%22%22)%2B'%22%3E%3Cspan class%3D%22nm%22%3E'%2Bb(e.name)%2B%22%3C%2Fspan%3E%22%2B(e.isNew%3F'%3Cspan class%3D%22badge%22%3E'%2Bb(t)%2B%22%3C%2Fspan%3E%22%3A%22%22)%2B(e.out%3F'%3Cspan class%3D%22co%22%3Echecked out%3C%2Fspan%3E'%3A%22%22)%2B%22%3C%2Fli%3E%22%7D).join(%22%22)%2B%22%3C%2Ful%3E%22%3A'%3Cdiv class%3D%22empty%22%3ENo kids checked in yet%3C%2Fdiv%3E')%2B%22%3C%2Farticle%3E%22%7D(e%2Co)%7D).join(%22%22)%2B%22%3C%2Fdiv%3E%22%3A'%3Cdiv class%3D%22msg%22%3ENo one is checked in for this service yet.%3C%2Fdiv%3E')%3Bvar p%3Dy(%22%23vr%22)%3Bp%26%26p.addEventListener(%22toggle%22%2Cfunction()%7BS.vrOpen%3Dp.open%7D)%2Cl%26%26(l.scrollTop%3Dd)%7D%7D()%2CO(%22%22%2C%22Live %C2%B7 updated %22%2B(n%3DS.lastOk%2Co.format(c(n)))))%7D)%7D%7D).catch(function(t)%7Be%3D%3D%3DS.seq%26%26(S.err%3Dt%2Cfunction(e)%7Bif(e%26%26e.auth)return y(%22%23body%22).innerHTML%3D'%3Cdiv class%3D%22msg%22%3E%3Cb%3E'%2Bb(r)%2B'%3C%2Fb%3E%3Cbr%3E%3Cbr%3E%3Ca href%3D%22https%3A%2F%2Fcheck-ins.planningcenteronline.com%2F%22 target%3D%22_blank%22 rel%3D%22noopener%22%3EOpen Planning Center Check-Ins%3C%2Fa%3E%3C%2Fdiv%3E'%2Cvoid O(%22warn%22%2C%22Not signed in%22)%3BS.model%3FO(%22warn%22%2C%22Couldn't refresh %C2%B7 retrying%22)%3A(y(%22%23body%22).innerHTML%3D'%3Cdiv class%3D%22msg%22%3ECouldn%5C't load the report ('%2Bb(e%26%26e.message%7C%7C%22error%22)%2B%22). It will try again in a minute%2C or tap Refresh.%3C%2Fdiv%3E%22%2CO(%22warn%22%2C%22Couldn't load%22))%7D(t))%7D).then(function()%7Be%3D%3D%3DS.seq%26%26(S.busy%3D!1%2CclearTimeout(S.timer)%2CS.destroyed%7C%7C(S.timer%3DsetTimeout(z%2Cn.refreshMs)))%7D)%7Dfunction A()%7B%22visible%22%3D%3D%3Di.visibilityState%26%26S.lastOk%26%26a()-S.lastOk%3En.refreshMs%26%26z()%7Dy(%22%23seg%22).addEventListener(%22click%22%2Cfunction(e)%7Bvar t%3De.target.closest%3Fe.target.closest(%22button%5Bdata-l%5D%22)%3Anull%3Bif(t)%7Bvar n%3Dt.getAttribute(%22data-l%22)%3Bn!%3D%3DS.sel%26%26(S.sel%3Dn%2CE()%2CS.model%3Dnull%2CC()%2Cy(%22%23body%22).innerHTML%3D%22%22%2Cz())%7D%7D)%2Cy(%22%23rf%22).onclick%3Dfunction()%7Bz()%7D%2Cx%26%26(y(%22%23cl%22).onclick%3Dfunction()%7BM.destroy()%7D)%2Ci.addEventListener(%22visibilitychange%22%2CA)%3Bvar M%3D%7Brefresh%3Az%2Cstate%3AS%2Croot%3Av%2Cdestroy%3Afunction()%7BS.destroyed%3D!0%2CclearTimeout(S.timer)%2Ci.removeEventListener(%22visibilitychange%22%2CA)%2Cm.remove()%7D%7D%3Breturn m.__nfh%3DM%2Cz()%2CM%7D%2CmakeApi%3Aw%2CmakeLoader%3Ak%2CCFG%3An%2CAUTH_MSG%3Ar%2C_%3A%7BtDate%3Al%2CtShort%3Au%2CshortName%3Ad%2CparseLoc%3Ah%2CserviceLabel%3Af%2CpickDefault%3A_%2Cbuild%3Ay%2Cnorm%3Ag%7D%7D%7Dfunction c(e)%7Breturn e instanceof Date%3Fe%3Anew Date(e)%7Dfunction l(e)%7Bif(!e)return%22%22%3Bvar t%3Dc(e)%3Bif(isNaN(t))return%22%22%3Bvar n%3D%7B%7D%3Breturn i.formatToParts(t).forEach(function(e)%7Bn%5Be.type%5D%3De.value%7D)%2Cn.year%2B%22-%22%2Bn.month%2B%22-%22%2Bn.day%7Dfunction u(e)%7Breturn a.format(c(e))%7Dfunction d(e%2Ct)%7Breturn((e%3DString(e%7C%7C%22%22).trim())%7C%7C%22%3F%22)%2B((t%3DString(t%7C%7C%22%22).trim())%3F%22 %22%2Bt.charAt(0).toUpperCase()%2B%22.%22%3A%22%22)%7Dfunction f(e)%7Bvar t%3DString(e%7C%7C%22%22).match(%2F%5E%5Cs*(%5Cd%7B1%2C2%7D%3A%5Cd%7B2%7D)%2F)%3Breturn t%3Ft%5B1%5D%3AString(e%7C%7C%22%22).trim()%7Dfunction p(e)%7Bvar t%3DString(e).match(%2F(%5Cd%7B1%2C2%7D)%3A(%5Cd%7B2%7D)%2F)%3Breturn t%3F60*%2Bt%5B1%5D%2B %2Bt%5B2%5D%3A9999%7Dfunction h(e)%7Bvar t%3DString(e%7C%7C%22%22).trim().replace(%2F%5E%5Cs*%5Cd%7B1%2C2%7D%3A%5Cd%7B2%7D%5Cs*(am%7Cpm)%3F%5Cs*%5B%3A%7C%5C-%E2%80%93%5D%3F%5Cs*%2Fi%2C%22%22)%2Cn%3D%22%22%2Cr%3Dt.match(%2F%5C((%5B%5E)%5D%2B)%5C)%5Cs*%24%2F)%3Br%26%26(n%3Dr%5B1%5D.trim()%2Ct%3Dt.slice(0%2Cr.index).trim())%3Bvar i%3Dt.split(%2F%5Cs*%5C%7C%5Cs*%2F)%2Co%3D(i%5B0%5D%7C%7Ct).trim()%2Ca%3D(i%5B1%5D%7C%7C%22%22).trim()%3Breturn%7Bcls%3Ao%7C%7CString(e%7C%7C%22%22)%2Croom%3Aa%2Chint%3An%7D%7Dfunction g(e)%7Breturn String(e%7C%7C%22%22).toLowerCase().replace(%2F%5E%5Cs*%5Cd%7B1%2C2%7D%3A%5Cd%7B2%7D%5Cs*(am%7Cpm)%3F%5Cs*%5B%3A%7C%5C-%E2%80%93%5D%3F%5Cs*%2Fi%2C%22%22).replace(%2F%5B%5Ea-z0-9%5D%2B%2Fg%2C%22%22)%7Dfunction m(e)%7Breturn e%26%26e.data%26%26null!%3De.data.id%3FString(e.data.id)%3A%22%22%7Dfunction v(e)%7Breturn e%26%26e.data%3F(Array.isArray(e.data)%3Fe.data%3A%5Be.data%5D).map(function(e)%7Breturn String(e.id)%7D)%3A%5B%5D%7Dfunction b(e)%7Breturn String(null%3D%3De%3F%22%22%3Ae).replace(%2F%5B%26%3C%3E%22'%5D%2Fg%2Cfunction(e)%7Breturn%7B%22%26%22%3A%22%26amp%3B%22%2C%22%3C%22%3A%22%26lt%3B%22%2C%22%3E%22%3A%22%26gt%3B%22%2C'%22'%3A%22%26quot%3B%22%2C%22'%22%3A%22%26%2339%3B%22%7D%5Be%5D%7D)%7Dfunction x(e)%7Bvar t%3Dnew Error(r)%3Breturn t.auth%3D!0%2Ct.app%3De%2Ct%7Dfunction w(t)%7Bvar r%3D(t%3Dt%7C%7C%7B%7D).fetch%7C%7Ce.fetch%26%26e.fetch.bind(e)%2Ci%3Dt.sleep%7C%7Cfunction(e)%7Breturn new Promise(function(t)%7BsetTimeout(t%2Ce)%7D)%7D%2Co%3D%7B%7D%2Ca%3D%5B%5D%2Cs%3D0%2Cc%3D%5B%5D%2Cl%3D%5B%5D%3Bfunction u()%7Bs--%3Bvar e%3Dc.shift()%3Be%26%26e()%7Dfunction d(e%2Co)%7Breturn new Promise(function(e)%7B!function r()%7Bfor(var i%3DDate.now()%3Ba.length%26%26i-a%5B0%5D%3E2e4%3B)a.shift()%3Bif(s%3Cn.maxConcurrent%26%26a.length%3C(t.maxPer20s%7C%7Cn.maxPer20s))return s%2B%2B%2Ca.push(i)%2Cvoid e()%3Bc.push(r)%2Ca.length%3E%3D(t.maxPer20s%7C%7Cn.maxPer20s)%26%26setTimeout(function()%7Bvar e%3Dc.shift()%3Be%26%26e()%7D%2C2e4-(i-a%5B0%5D)%2B5)%7D()%7D).then(function()%7Breturn l.push(e)%2Cr(e%2C%7Bmethod%3A%22GET%22%2Ccredentials%3A%22include%22%2Cheaders%3A%7BAccept%3A%22application%2Fjson%22%7D%7D).then(function(e)%7Breturn u()%2Ce%7D%2Cfunction(e)%7Bu()%3Bvar t%3Dnew Error(%22network%22)%3Bthrow t.net%3D!0%2Ct%7D)%7D).then(function(t)%7Bif(429%3D%3D%3Dt.status%26%26(o%7C%7C0)%3C3)%7Bvar n%3D%2B(t.headers%26%26t.headers.get%26%26t.headers.get(%22Retry-After%22)%7C%7C2)%3Breturn i(1e3*Math.min(20%2Cn%7C%7C2)).then(function()%7Breturn d(e%2C(o%7C%7C0)%2B1)%7D)%7Dreturn t%7D)%7Dfunction f(e%2Ct)%7Bif(401%3D%3D%3De.status%7C%7C403%3D%3D%3De.status)throw x(t)%3Bvar n%3De.headers%26%26e.headers.get%26%26e.headers.get(%22content-type%22)%7C%7C%22%22%3Bif(!e.ok)%7Bvar r%3Dnew Error(%22HTTP %22%2Be.status)%3Bthrow r.status%3De.status%2Cr%7Dif(e.redirected%26%26%2Fhtml%2Fi.test(n))throw x(t)%3Breturn e.text().then(function(e)%7Btry%7Breturn JSON.parse(e)%7Dcatch(e)%7Bthrow x(t)%7D%7D)%7Dfunction p(e%2Cn)%7Bif(o%5Be%5D)return d(o%5Be%5D%2Bn).then(function(t)%7Breturn f(t%2Ce)%7D)%3Bvar r%3Dfunction(e)%7Bif(t.bases%26%26t.bases%5Be%5D)return t.bases%5Be%5D.slice()%3Bvar n%3D%22https%3A%2F%2Fapi.planningcenteronline.com%2F%22%2Be%2B%22%2Fv2%22%2Cr%3D%22https%3A%2F%2F%22%2Be%2B%22.planningcenteronline.com%2F~api%2F%22%2Be%2B%22%2Fv2%22%2Ci%3D%22%2F~api%2F%22%2Be%2B%22%2Fv2%22%3Breturn%22api%22%3D%3D%3Dt.prefer%3F%5Bn%2Cr%5D%3A!1%3D%3D%3Dt.sameOrigin%3F%5Br%2Cn%5D%3A%5Bi%2Cr%2Cn%5D%7D(e)%2Ci%3D0%2Ca%3D!1%2Cs%3Dnull%3Breturn function t()%7Bif(i%3E%3Dr.length)throw a%3Fx(e)%3As%7C%7Cnew Error(%22Couldn't reach Planning Center%22)%3Bvar c%3Dr%5Bi%2B%2B%5D%3Breturn d(c%2Bn).then(function(t)%7Breturn f(t%2Ce)%7D).then(function(t)%7Breturn o%5Be%5D%3Dc%2Ct%7D%2Cfunction(e)%7Breturn e.auth%3Fa%3D!0%3As%3De%2Ct()%7D)%7D()%7Dreturn%7Bget%3Ap%2CgetAll%3Afunction(e%2Ct%2Cn)%7Bvar r%3D%5B%5D%2Ci%3D%5B%5D%2Co%3D0%3Breturn function t(a)%7Breturn p(e%2Ca).then(function(s)%7Br%3Dr.concat(s%26%26s.data%7C%7C%5B%5D)%2Ci%3Di.concat(s%26%26s.included%7C%7C%5B%5D)%2Co%2B%2B%3Bvar c%3Ds%26%26s.links%26%26s.links.next%2Cl%3Dc%3Ffunction(e%2Ct)%7Bvar n%3D%22%2F%22%2Be%2B%22%2Fv2%22%2Cr%3DString(t).indexOf(n)%3Breturn r%3E%3D0%3FString(t).slice(r%2Bn.length)%3Anull%7D(e%2Cc)%3Anull%3Breturn!l%26%26s%26%26s.meta%26%26s.meta.next%26%26null!%3Ds.meta.next.offset%26%26(l%3Dfunction(e%2Ct%2Cn)%7Bvar r%3Dnew RegExp(%22(%5B%3F%26%5D)%22%2Bt%2B%22%3D%5B%5E%26%5D*%22)%3Breturn r.test(e)%3Fe.replace(r%2C%22%241%22%2Bt%2B%22%3D%22%2BencodeURIComponent(n))%3Ae%2B(e.indexOf(%22%3F%22)%3E%3D0%3F%22%26%22%3A%22%3F%22)%2Bt%2B%22%3D%22%2BencodeURIComponent(n)%7D(a%2C%22offset%22%2Cs.meta.next.offset))%2Cl%26%26o%3C(n%7C%7C30)%3Ft(l)%3A%7Bdata%3Ar%2Cincluded%3Ai%7D%7D)%7D(t)%7D%2Cchosen%3Ao%2Clog%3Al%7D%7Dfunction k(e%2Ct)%7Bvar r%3D(t%3Dt%7C%7C%7B%7D).now%7C%7Cfunction()%7Breturn new Date%7D%2Ci%3D%7B%7D%3Bfunction o(e%2Ct)%7Bvar o%3Di%5Be%5D%3Bif(o%26%26r()-o.at%3Cn.cacheMs)return o.p%3Bvar a%3Dt().catch(function(t)%7Bthrow i%5Be%5D%26%26i%5Be%5D.p%3D%3D%3Da%26%26delete i%5Be%5D%2Ct%7D)%3Breturn i%5Be%5D%3D%7Bat%3A%2Br()%2Cp%3Aa%7D%2Ca%7Dfunction a(t%2Cn)%7Breturn t%3Fo(%22reg%3A%22%2Bt%2Cfunction()%7Bvar r%3D%22filter%3Dactive%26include%3Dassignment_areas%26per_page%3D100%22%3Breturn e.getAll(%22registrations%22%2C%22%2Fattendees%3Fwhere%5Bevent_id%5D%3D%22%2Bt%2B%22%26%22%2Br).catch(function(n)%7Bif(n.auth)throw n%3Breturn e.getAll(%22registrations%22%2C%22%2Fevents%2F%22%2Bt%2B%22%2Fattendees%3F%22%2Br)%7D).then(function(t)%7Bvar r%3D%7B%7D%3Breturn t.included.forEach(function(e)%7B%22AssignmentArea%22%3D%3D%3De.type%26%26(r%5BString(e.id)%5D%3De.attributes%26%26e.attributes.name%7C%7C%22%22)%7D)%2Ct.data.forEach(function(e)%7Bv(e.relationships%26%26e.relationships.assignment_areas).forEach(function(e)%7Be in r%7C%7C(r%5Be%5D%3D%22%22)%7D)%7D)%2Cfunction(t%2Cn%2Cr)%7Bvar i%3D%7B%7D%3Breturn Promise.all(t.map(function(t)%7Breturn e.get(%22check-ins%22%2C%22%2Fintegration_links%3Fwhere%5Bremote_gid%5D%3D%22%2BencodeURIComponent(%22gid%3A%2F%2Fregistrations%2FAssignmentArea%2F%22%2Bt)).then(function(e)%7Bvar n%2Cr%2Co%3De%26%26e.data%26%26e.data%5B0%5D%2Ca%3Do%26%26o.attributes%7C%7C%7B%7D%2Cs%3Do%26%26o.relationships%7C%7C%7B%7D%2Cc%3D(n%3Da.local_gid%2C((r%3DString(n%7C%7C%22%22).match(%2F(%5Cd%2B)%5Cs*%24%2F))%3Fr%5B1%5D%3A%22%22)%7C%7Cm(s.local)%7C%7Cm(s.location)%7C%7C(null!%3Da.local_id%3FString(a.local_id)%3A%22%22))%3Bc%26%26(i%5Bt%5D%3Dc)%7D%2Cfunction()%7B%7D)%7D)).then(function()%7Breturn t.forEach(function(e)%7Bif(!i%5Be%5D%26%26n%5Be%5D)%7Bvar t%3Dg(n%5Be%5D)%2Co%3Dr.filter(function(e)%7Breturn g(e.name)%3D%3D%3Dt%7C%7Cg(e.cls%2B(e.room%3F%22 %22%2Be.room%3A%22%22))%3D%3D%3Dt%7C%7Cg(e.cls)%3D%3D%3Dt%7D)%5B0%5D%3Bo%26%26(i%5Be%5D%3Do.id)%7D%7D)%2Ci%7D)%7D(Object.keys(r)%2Cr%2Cn).then(function(e)%7Bvar n%3D%7B%7D%3Breturn t.data.forEach(function(t)%7Bvar r%3Dt.attributes%7C%7C%7B%7D%2Ci%3DString(r.attendee_type_name%7C%7C%22%22)%2Co%3D%2Fcheck%5B%5Cs-%5D%3Fin%2Fi.test(i)%3F%22%22%3A%2Fyouth%7Chelper%2Fi.test(i)%3F%22helper%22%3A%2Fvolunteer%7Cteacher%7Cleader%2Fi.test(i)%3F%22teacher%22%3A%22%22%3Bif(o)%7Bvar a%3D(r.name%7C%7C((r.first_name%7C%7C%22%22)%2B%22 %22%2B(r.last_name%7C%7C%22%22)).trim()).split(%2F%5Cs%2B%2F)%2Cs%3Dm(t.relationships%26%26t.relationships.person)%3Bv(t.relationships%26%26t.relationships.assignment_areas).forEach(function(t)%7Bvar r%3De%5Bt%5D%3Br%26%26(n%5Br%5D%3Dn%5Br%5D%7C%7C%5B%5D).push(%7BpersonId%3As%2Cname%3Ad(a%5B0%5D%2Ca.length%3E1%3Fa%5Ba.length-1%5D%3A%22%22)%2Crole%3Ao%7D)%7D)%7D%7D)%2C%7Bok%3A!0%2CbyLoc%3An%7D%7D)%7D)%7D).catch(function(e)%7Breturn%7Bok%3A!1%2Creason%3Ae.auth%3F%22auth%22%3A%22error%22%2CbyLoc%3A%7B%7D%7D%7D)%3APromise.resolve(%7Bok%3A!1%2Creason%3A%22none%22%2CbyLoc%3A%7B%7D%7D)%7Dvar s%3D%22%22%2Cc%3D0%2Cu%3D%7B%7D%3Bfunction b(e%2Ct)%7Bvar n%3De.relationships%7C%7C%7B%7D%2Cr%3Dv(n.location).concat(v(n.locations))%3Breturn v(n.check_in_times).forEach(function(e)%7Bt%5Be%5D%26%26r.push(t%5Be%5D)%7D)%2Cr.filter(function(e%2Ct)%7Breturn e%26%26r.indexOf(e)%3D%3D%3Dt%7D)%7Dfunction x(t)%7Bvar i%3Dt.filter(function(e)%7Breturn!u%5Be.id%5D%7D)%3Bfunction o(t%2Cn)%7Breturn e.get(%22check-ins%22%2C%22%2Fcheck_ins%2F%22%2Bt.id%2B%22%2F%22%2Bn).then(function(e)%7Breturn v(%7Bdata%3Ae%26%26e.data%7D)%7D)%7Dfunction a(e)%7Breturn o(e%2C%22location%22).catch(function(t)%7Bif(t.auth)throw t%3Breturn o(e%2C%22locations%22)%7D)%7Dreturn i.length%26%26c%26%26r()-c%3Cn.cacheMs%3FPromise.resolve()%3A(i.length%3Fa(i%5B0%5D).then(function(e)%7Breturn u%5Bi%5B0%5D.id%5D%3De%2C!0%7D%2Cfunction(e)%7Bif(e.auth)throw e%3Breturn!1%7D)%3APromise.resolve(!0)).then(function(e)%7Bif(e)return c%3D0%2CPromise.all(i.slice(1).map(function(e)%7Breturn a(e).then(function(t)%7Bu%5Be.id%5D%3Dt%7D%2Cfunction()%7B%7D)%7D))%3Bc%3D%2Br()%7D).then(function()%7Bt.forEach(function(e)%7Bu%5Be.id%5D%26%26(e.locIds%3Du%5Be.id%5D.slice())%7D)%7D)%7Dfunction w(t%2Ci)%7Breturn function(t)%7Breturn Promise.all(t.times.map(function(t)%7Breturn e.getAll(%22check-ins%22%2C%22%2Fevent_times%2F%22%2Bt.id%2B%22%2Fcheck_ins%3Finclude%3Dperson%2Clocation%2Clocations%2Ccheck_in_times%26per_page%3D100%22)%7D)).then(function(e)%7Bvar t%3D%7B%7D%2Cn%3D%7B%7D%2Cr%3D%5B%5D%3Breturn e.forEach(function(e)%7Be.included.forEach(function(e)%7Bif(%22Person%22%3D%3D%3De.type)t%5BString(e.id)%5D%3De.attributes%7C%7C%7B%7D%3Belse if(%22CheckInTime%22%3D%3D%3De.type)%7Bvar r%3Dm(e.relationships%26%26e.relationships.location)%3Br%26%26(n%5BString(e.id)%5D%3Dr)%7D%7D)%2Cr%3Dr.concat(e.data)%7D)%2Cr.map(function(e)%7Bvar r%3De.attributes%7C%7C%7B%7D%2Ci%3Dm(e.relationships%26%26e.relationships.person)%2Co%3Dt%5Bi%5D%7C%7C%7B%7D%3Breturn%7Bid%3AString(e.id)%2CpersonId%3Ai%2Ckind%3Ar.kind%7C%7C%22Regular%22%2Cfirst%3Ao.first_name%7C%7Cr.first_name%7C%7C%22%22%2Clast%3Ao.last_name%7C%7Cr.last_name%7C%7C%22%22%2CcreatedAt%3Ao.created_at%7C%7Cnull%2Cout%3A!!r.checked_out_at%2Cadult%3A!1%3D%3D%3Do.child%2ClocIds%3Ab(e%2Cn)%7D%7D)%7D)%7D(t).then(function(o)%7Breturn o.some(function(e)%7Breturn e.locIds.length%7D)%7C%7C!o.length%3F(s%3D%22inline%22%2Co)%3Ac%26%26r()-c%3Cn.cacheMs%3Fo%3A%22perkid%22!%3D%3Ds%3Ffunction(t%2Cn%2Cr)%7Bvar i%3Dn.filter(function(e)%7Breturn e.id%7D)%2Co%3Dr.length%2Ca%3D%7B%7D%2Cs%3D0%3Breturn r.forEach(function(e)%7Ba%5Be.id%5D%3De%7D)%2CPromise.all(i.map(function(n)%7Breturn Promise.all(t.times.map(function(t)%7Breturn e.getAll(%22check-ins%22%2C%22%2Fevent_times%2F%22%2Bt.id%2B%22%2Fcheck_ins%3Fwhere%5Blocation_ids%5D%3D%22%2Bn.id%2B%22%26per_page%3D100%22)%7D)).then(function(e)%7Bvar t%3D0%3Breturn e.forEach(function(e)%7Bt%2B%3De.data.length%2Ce.data.forEach(function(e)%7Bvar t%3Da%5BString(e.id)%5D%3Bt%26%26t.locIds.indexOf(n.id)%3C0%26%26t.locIds.push(n.id)%7D)%7D)%2Co%3E20%26%26t%3E%3Do%26%26s%2B%2B%2Ct%7D)%7D)).then(function()%7Bvar e%3Dr.some(function(e)%7Breturn e.locIds.length%3E2%7D)%3Breturn!(s%3E%3D2%7C%7Ce)%7C%7C(r.forEach(function(e)%7Be.locIds%3D%5B%5D%7D)%2C!1)%7D)%7D(t%2Ci%2Co).then(function(e)%7Breturn e%3F(s%3D%22filter%22%2Co)%3A(s%3D%22perkid%22%2Cx(o).then(function()%7Breturn o%7D))%7D)%3Ax(o).then(function()%7Breturn o%7D)%7D)%7Dreturn%7Bservices%3Afunction()%7Breturn o(%22services%22%2Cfunction()%7Breturn e.getAll(%22check-ins%22%2C%22%2Fevents%3Fper_page%3D100%22).then(function(t)%7Bvar i%3Dt.data.filter(function(e)%7Breturn n.eventMatch.test(e.attributes%26%26e.attributes.name%7C%7C%22%22)%26%26!(e.attributes%26%26e.attributes.archived_at)%7D)%3Breturn Promise.all(i.map(function(t)%7Breturn e.get(%22check-ins%22%2C%22%2Fevents%2F%22%2Bt.id%2B%22%2Fevent_periods%3Forder%3D-starts_at%26per_page%3D5%26include%3Devent_times%22).then(function(i)%7Bvar o%3Di%26%26i.data%7C%7C%5B%5D%2Ca%3Di%26%26i.included%7C%7C%5B%5D%2Cs%3Dl(r())%2Cc%3Do.filter(function(e)%7Breturn l(e.attributes.starts_at)%3D%3D%3Ds%7D)%5B0%5D%7C%7Co%5B0%5D%7C%7Cnull%3Bif(!c)return null%3Bvar u%3Da.filter(function(e)%7Breturn!(%22EventTime%22!%3D%3De.type%7C%7Ce.relationships%26%26e.relationships.event_period%26%26m(e.relationships.event_period)!%3D%3DString(c.id))%7D)%3Breturn(u.length%3FPromise.resolve(u)%3Ae.get(%22check-ins%22%2C%22%2Fevents%2F%22%2Bt.id%2B%22%2Fevent_periods%2F%22%2Bc.id%2B%22%2Fevent_times%3Fper_page%3D25%22).then(function(e)%7Breturn e%26%26e.data%7C%7C%5B%5D%7D)).then(function(e)%7Bvar r%3Df(t.attributes.name)%3Breturn%7Blabel%3Ar%2CeventId%3AString(t.id)%2Cname%3At.attributes.name%2CperiodId%3AString(c.id)%2Cdate%3Al(c.attributes.starts_at)%2CisToday%3Al(c.attributes.starts_at)%3D%3D%3Ds%2Ctimes%3Ae.map(function(e)%7Bvar t%3De.attributes%7C%7C%7B%7D%3Breturn%7Bid%3AString(e.id)%2Cstarts_at%3At.starts_at%7C%7Cc.attributes.starts_at%2Chides_at%3At.hides_at%7C%7Ct.ends_at%7C%7Cc.attributes.ends_at%7C%7Cnull%7D%7D)%2CsignupId%3An.signups%5Br%5D%7C%7C%22%22%7D%7D)%7D)%7D)).then(function(e)%7Breturn e.filter(Boolean).sort(function(e%2Ct)%7Breturn p(e.label)-p(t.label)%7D)%7D)%7D)%7D)%7D%2Creport%3Afunction(t)%7Breturn(r%3Dt.eventId%2Co(%22loc%3A%22%2Br%2Cfunction()%7Breturn e.getAll(%22check-ins%22%2C%22%2Fevents%2F%22%2Br%2B%22%2Flocations%3Fper_page%3D100%22).then(function(e)%7Breturn e.data.filter(function(e)%7Breturn%22Folder%22!%3D%3D(e.attributes%26%26e.attributes.kind%7C%7C%22Location%22)%7D).map(function(e)%7Bvar t%3De.attributes%7C%7C%7B%7D%2Cr%3Dh(t.name)%3Breturn%7Bid%3AString(e.id)%2Cname%3At.name%7C%7C%22%22%2Ccls%3Ar.cls%2Croom%3Ar.room%2Chint%3Ar.hint%2Chidden%3An.hideRooms.test(t.name%7C%7C%22%22)%7D%7D)%7D)%7D)).then(function(e)%7Breturn Promise.all(%5Bw(t%2Ce)%2Ca(t.signupId%2Ce)%5D).then(function(n)%7Breturn y(t%2Ce%2Cn%5B0%5D%2Cn%5B1%5D)%7D)%7D)%3Bvar r%7D%2Ccache%3Ai%2CroomMode%3Afunction()%7Breturn s%7D%7D%7Dfunction y(e%2Ct%2Cn%2Cr)%7Bvar i%3De.date%2Co%3D%7B%7D%2Ca%3D%5B%5D%3Bt.forEach(function(e)%7Bo%5Be.id%5D%3D%7Bid%3Ae.id%2Ccls%3Ae.cls%2Croom%3Ae.room%2Chint%3Ae.hint%2Chidden%3Ae.hidden%2Ckids%3A%5B%5D%2Cteachers%3A%5B%5D%2Chelpers%3A%5B%5D%7D%2Ca.push(e.id)%7D)%3Bvar s%3D%7B%7D%2Cc%3D0%3Bn.forEach(function(e)%7Bif(%22Volunteer%22!%3D%3De.kind)if(e.adult)c%2B%2B%3Belse%7Bvar t%3De.locIds.filter(function(e)%7Breturn o%5Be%5D%7D)%3Bif(t.some(function(e)%7Breturn o%5Be%5D.hidden%7D))c%2B%2B%3Belse%7Bvar n%3Dt%5B0%5D%7C%7C%22_none%22%3B%22_none%22!%3D%3Dn%7C%7Co._none%7C%7C(o._none%3D%7Bid%3A%22_none%22%2Ccls%3A%22No room yet%22%2Croom%3A%22%22%2Chint%3A%22%22%2Chidden%3A!1%2Ckids%3A%5B%5D%2Cteachers%3A%5B%5D%2Chelpers%3A%5B%5D%7D%2Ca.push(%22_none%22))%2Co%5Bn%5D.kids.push(%7Bname%3Ad(e.first%2Ce.last)%2CisNew%3A!!e.createdAt%26%26l(e.createdAt)%3D%3D%3Di%2Cout%3A!!e.out%7D)%7D%7Delse if(e.personId)%7Bvar r%3Ds%5Be.personId%5D%3Ds%5Be.personId%5D%7C%7C%5B%5D%3Be.locIds.forEach(function(e)%7Br.push(e)%7D)%7D%7D)%3Bvar u%3D%7B%7D%3BObject.keys(r.byLoc%7C%7C%7B%7D).forEach(function(e)%7Bvar t%3Do%5Be%5D%3Bif(t)%7Bvar n%3D%7B%7D%3Br.byLoc%5Be%5D.forEach(function(r)%7Bvar i%3Dr.personId%7C%7Cr.name%3Bif(!n%5Bi%5D)%7Bn%5Bi%5D%3D1%3Bvar a%3Dr.personId%26%26s%5Br.personId%5D%7C%7Cnull%2Cc%3D%7Bname%3Ar.name%2Cstatus%3Aa%3Fa.indexOf(e)%3E%3D0%7C%7C!a.length%3F%22in%22%3A%22other%22%3A%22out%22%7D%3B%22other%22%3D%3D%3Dc.status%26%26(c.where%3Da.map(function(e)%7Breturn o%5Be%5D%3Fo%5Be%5D.room%7C%7Co%5Be%5D.cls%3A%22%22%7D).filter(Boolean).join(%22%2C %22))%2C%22helper%22%3D%3D%3Dr.role%3Ft.helpers.push(c)%3A(t.teachers.push(c)%2C%22out%22!%3D%3Dc.status%7C%7Ct.hidden%7C%7C(u%5Bi%5D%3D1))%7D%7D)%7D%7D)%3Bvar f%3Da.map(function(e)%7Breturn o%5Be%5D%7D).filter(function(e)%7Breturn e.kids.length%7C%7Ce.teachers.length%7C%7Ce.helpers.length%7D)%3Bf.forEach(function(e)%7Be.kids.sort(function(e%2Ct)%7Breturn e.out-t.out%7C%7Ct.isNew-e.isNew%7C%7Ce.name.localeCompare(t.name)%7D)%2Ce.count%3De.kids.filter(function(e)%7Breturn!e.out%7D).length%2Ce.outCount%3De.kids.length-e.count%7D)%3Bvar p%3Df.filter(function(e)%7Breturn!e.hidden%7D)%2Ch%3D%5B%5D.concat.apply(%5B%5D%2Cp.map(function(e)%7Breturn e.kids%7D))%3Breturn%7Bservice%3Ae%2Crooms%3Ap%2CvolunteerRooms%3A%5B%5D%2Cexcluded%3Ac%2CregOk%3Ar.ok%2CregReason%3Ar.reason%2Ctotals%3A%7BcheckedIn%3Ah.filter(function(e)%7Breturn!e.out%7D).length%2CcheckedOut%3Ah.filter(function(e)%7Breturn e.out%7D).length%2CnewRegs%3Ah.filter(function(e)%7Breturn e.isNew%7D).length%2CteachersOut%3AObject.keys(u).length%7D%7D%7Dfunction _(e%2Ct)%7Bvar n%3D%2Bc(t)%2Cr%3De.filter(function(e)%7Breturn e.isToday%7D)%2Ci%3Dr.length%3Fr%3Ae%3Bfunction o(e)%7Breturn Math.min.apply(null%2Ce.times.map(function(e)%7Breturn%2Bnew Date(e.starts_at)%7D).concat(%5B1%2F0%5D))%7Dvar a%3Di.filter(function(e)%7Breturn o(e)%3C%3Dn%26%26n%3C%3Dfunction(e)%7Breturn Math.max.apply(null%2Ce.times.map(function(e)%7Breturn e.hides_at%3F%2Bnew Date(e.hides_at)%3A%2Bnew Date(e.starts_at)%2B54e5%7D).concat(%5B-1%2F0%5D))%7D(e)%7D)%3Bif(a.length)return a%5Ba.length-1%5D.label%3Bvar s%3Di.filter(function(e)%7Breturn o(e)%3En%7D).sort(function(e%2Ct)%7Breturn o(e)-o(t)%7D)%3Bif(s.length)return s%5B0%5D.label%3Bvar l%3Di.slice().sort(function(e%2Ct)%7Breturn o(t)-o(e)%7D)%3Breturn l.length%3Fl%5B0%5D.label%3A%22%22%7D%7D(%22undefined%22!%3Dtypeof window%3Fwindow%3AglobalThis)%2Cfunction()%7Bvar e%3Dlocation.hostname%3B%2F(%5E%7C%5C.)planningcenteronline%5C.com%24%2F.test(e)%3Fwindow.NFHReport.mount(%7Bmode%3A%22overlay%22%7D)%3Aconfirm(%22Open Planning Center Check-Ins first (sign in if asked)%2C then tap the Kids Report bookmark again.%5Cn%5CnGo there now%3F%22)%26%26(location.href%3D%22https%3A%2F%2Fcheck-ins.planningcenteronline.com%2F%22)%7D()%3B%7D)()%3Bvoid 0";
-  var EDIT = 'https://github.com/mikematta/new-family-helper/edit/main/report/lock.json';
-  var ALGO = 'PBKDF2-SHA256';
-  var ITER = 600000;
-  var lock = null, fromUnlocked = false, busy = false;
-  function $(id) { return document.getElementById(id); }
-  function hex(buf) { return Array.prototype.map.call(new Uint8Array(buf), function (b) { return ('0' + b.toString(16)).slice(-2); }).join(''); }
-  function unhex(s) {
-    var a = new Uint8Array(s.length / 2);
-    for (var i = 0; i < a.length; i++) a[i] = parseInt(s.substr(i * 2, 2), 16);
-    return a;
-  }
-  function eq(a, b) {
-    if (typeof a !== 'string' || typeof b !== 'string' || a.length !== b.length) return false;
-    var r = 0;
-    for (var i = 0; i < a.length; i++) r |= a.charCodeAt(i) ^ b.charCodeAt(i);
-    return r === 0;
-  }
-  function derive(password, saltHex, iterations) {
-    return crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveBits']).then(function (key) {
-      return crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: unhex(saltHex), iterations: iterations }, key, 256);
-    }).then(hex);
-  }
-  function verify(password, L) {
-    if (!L || L.algo !== ALGO || !L.salt || !L.hash || !L.iterations) return Promise.resolve(false);
-    var iter = +L.iterations;
-    if (!(iter >= 1) || iter > 2000000 || !/^[0-9a-f]+$/i.test(L.salt) || !/^[0-9a-f]+$/i.test(L.hash)) return Promise.resolve(false);
-    return derive(password, L.salt, iter).then(function (h) { return eq(h, String(L.hash).toLowerCase()) || eq(h, String(L.hash)); });
-  }
-  function makeLock(password) {
-    var salt = crypto.getRandomValues(new Uint8Array(16));
-    var saltHex = hex(salt);
-    return derive(password, saltHex, ITER).then(function (hash) {
-      return { algo: ALGO, iterations: ITER, salt: saltHex, hash: hash };
-    });
-  }
-  function loadLock() {
-    return fetch('lock.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) {
-      if (!r.ok) throw new Error('lock');
-      return r.json();
-    }).then(function (j) {
-      if (!j || j.algo !== ALGO || !j.salt || !j.hash || !j.iterations) throw new Error('lock');
-      lock = j;
-      return j;
-    });
-  }
-  function show(id) {
-    $('gate').hidden = id !== 'gate';
-    $('content').hidden = id !== 'content';
-    $('change').hidden = id !== 'change';
-  }
-  function unlock() {
-    $('bm').href = CODE; $('code').value = CODE;
-    try { if (lock) sessionStorage.setItem('nfhLock', lock.hash); } catch (e) {}
-    show('content');
-  }
-  function showChange() {
-    fromUnlocked = !$('content').hidden;
-    $('cf').hidden = false; $('cdone').hidden = true;
-    $('ce').textContent = ''; $('cb').disabled = false; $('cb').textContent = 'Create new password file';
-    $('cur').value = ''; $('nw').value = ''; $('nw2').value = '';
-    show('change');
-    $('cur').focus();
-  }
-  function back() { show(fromUnlocked ? 'content' : 'gate'); }
-  function copyText(s, msgEl, done) {
-    var go = (navigator.clipboard && navigator.clipboard.writeText)
-      ? navigator.clipboard.writeText(s)
-      : Promise.reject();
-    return go.catch(function () {
-      var t = $('locktxt'); if (t) { t.value = s; t.select(); try { document.execCommand('copy'); } catch (e) {} }
-    }).then(function () { if (msgEl) msgEl.textContent = done || 'Copied'; }, function () { if (msgEl) msgEl.textContent = 'Copy the text below.'; });
-  }
-  function openEditor() { window.open(EDIT, '_blank', 'noopener'); }
+    <div class="footer-bar">The report only shows what your Planning Center account can already see. It never changes anything in Planning Center.</div>
+  </footer>
 
-  try { $('tagex').textContent = 'New registration · ' + new Intl.DateTimeFormat('en-US', { timeZone: 'America/Toronto', month: 'short', day: 'numeric' }).format(new Date()); } catch (e) {}
+  <script>
+  (function () {
+    var CODE = "javascript:(function(){var s=document.createElement(\"script\");s.src=\"https://mikematta.github.io/new-family-helper/report/kids-report.js?v=\"+Date.now();s.onerror=function(){alert(\"Kids Report could not load. Check your connection.\")};document.body.appendChild(s)})()";
+    var $ = function (id) { return document.getElementById(id); };
+    var devices = ['android', 'iphone', 'computer'];
 
-  $('gb').disabled = true; $('ge').textContent = 'Loading…'; $('ge').style.color = '#525252';
-  loadLock().then(function () {
-    $('gb').disabled = false; $('ge').textContent = ''; $('ge').style.color = '';
-    try { if (sessionStorage.getItem('nfhLock') === lock.hash) unlock(); } catch (e) {}
-  }, function () {
-    $('gb').disabled = true;
-    $('ge').style.color = '';
-    $('ge').textContent = 'Couldn\u2019t load the password file. Check your connection and refresh, or try again in a minute.';
-  });
+    function detectDevice() {
+      var ua = navigator.userAgent || '';
+      if (/Android/i.test(ua)) return 'android';
+      if (/iPhone|iPod/i.test(ua)) return 'iphone';
+      if (/iPad/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) return 'iphone';
+      return 'computer';
+    }
 
-  $('gf').onsubmit = function (e) {
-    e.preventDefault();
-    if (busy || !lock) return;
-    busy = true; $('gb').disabled = true; $('gb').textContent = 'Checking\u2026'; $('ge').textContent = '';
-    verify($('pw').value, lock).then(function (ok) {
-      if (ok) unlock(); else $('ge').textContent = 'That password isn\u2019t right.';
-    }, function () {
-      $('ge').textContent = 'Couldn\u2019t check the password. Try again.';
-    }).then(function () { busy = false; $('gb').disabled = false; $('gb').textContent = 'Continue'; });
-  };
-  $('chg1').onclick = showChange;
-  $('chg2').onclick = showChange;
-  $('chback').onclick = back;
-  $('chdone').onclick = back;
-  $('cf').onsubmit = function (e) {
-    e.preventDefault();
-    if (busy) return;
-    var cur = $('cur').value, a = $('nw').value, b = $('nw2').value;
-    $('ce').textContent = '';
-    if (!a) { $('ce').textContent = 'Enter a new password.'; return; }
-    if (a !== b) { $('ce').textContent = 'The new passwords don\u2019t match.'; return; }
-    busy = true; $('cb').disabled = true; $('cb').textContent = 'Checking\u2026';
-    loadLock().catch(function () { return lock; }).then(function (L) {
-      if (!L) throw new Error('lock');
-      lock = L;
-      return verify(cur, L);
-    }).then(function (ok) {
-      if (!ok) { $('ce').textContent = 'That current password isn\u2019t right.'; return; }
-      $('cb').textContent = 'Creating file\u2026';
-      return makeLock(a).then(function (next) {
-        var json = JSON.stringify(next, null, 2) + '\n';
-        $('locktxt').value = json;
-        $('cf').hidden = true; $('cdone').hidden = false;
-        copyText(json, $('cps2'), 'Copied to your clipboard.');
-        openEditor();
+    function showDevice(name) {
+      devices.forEach(function (d) {
+        var tab = $('tab-' + d);
+        var panel = $('panel-' + d);
+        var on = d === name;
+        tab.setAttribute('aria-selected', on ? 'true' : 'false');
+        panel.classList.toggle('active', on);
       });
-    }, function () {
-      $('ce').textContent = 'Couldn\u2019t load the password file. Check your connection and try again.';
-    }).then(function () { busy = false; $('cb').disabled = false; $('cb').textContent = 'Create new password file'; });
-  };
-  $('cplock').onclick = function () { copyText($('locktxt').value, $('cps2'), 'Copied'); };
-  $('bm').onclick = function (e) { e.preventDefault(); alert('Drag this button to your bookmarks bar, then use it on the Planning Center Check-Ins page.'); };
-  $('cp').onclick = function () {
-    var t = $('code'); t.select();
-    (navigator.clipboard ? navigator.clipboard.writeText(CODE) : Promise.reject()).catch(function () { document.execCommand('copy'); })
-      .then(function () { $('cps').textContent = 'Copied'; });
-  };
-})();
-</script>
+    }
+
+    devices.forEach(function (d) {
+      $('tab-' + d).addEventListener('click', function () { showDevice(d); });
+    });
+    showDevice(detectDevice());
+
+    try {
+      $('tagex').textContent = 'New registration · ' + new Intl.DateTimeFormat('en-US', {
+        timeZone: 'America/Toronto', month: 'short', day: 'numeric'
+      }).format(new Date());
+    } catch (e) {}
+
+    $('code').value = CODE;
+
+    function revealCode() {
+      $('codeBox').hidden = false;
+      $('code').focus();
+      $('code').select();
+    }
+
+    $('showCode').addEventListener('click', function () {
+      revealCode();
+      if ($('codeBox').hidden === false) {
+        $('showCode').textContent = 'Code is below';
+      }
+    });
+
+    function copied() {
+      $('copyBtn').textContent = 'Copied!';
+      $('copyBtn').classList.add('is-copied');
+      $('copyStatus').classList.remove('is-error');
+      $('copyStatus').textContent = 'Copied! Now paste it into your bookmark’s URL field, following the steps for your device.';
+    }
+
+    function copyFailed() {
+      $('copyStatus').classList.add('is-error');
+      $('copyStatus').textContent = 'Copy didn’t work automatically. Long-press or select the code below and copy it.';
+      revealCode();
+    }
+
+    function tryExecCopy() {
+      var t = $('code');
+      var ok = false;
+      function onCopy(e) {
+        if (e.clipboardData) {
+          e.clipboardData.setData('text/plain', CODE);
+          e.preventDefault();
+          ok = true;
+        }
+      }
+      document.addEventListener('copy', onCopy);
+      var wasHidden = $('codeBox').hidden;
+      $('codeBox').hidden = false;
+      t.focus();
+      t.select();
+      try { t.setSelectionRange(0, t.value.length); } catch (e) {}
+      try { document.execCommand('copy'); } catch (e) {}
+      document.removeEventListener('copy', onCopy);
+      if (ok && wasHidden) $('codeBox').hidden = true;
+      return ok;
+    }
+
+    $('copyBtn').addEventListener('click', function () {
+      var ok = tryExecCopy();
+      var api = (navigator.clipboard && navigator.clipboard.writeText)
+        ? navigator.clipboard.writeText(CODE)
+        : Promise.reject();
+      api.then(copied).catch(function () {
+        if (ok) copied();
+        else copyFailed();
+      });
+      if (ok) copied();
+    });
+  })();
+  </script>
 </body>
 </html>
