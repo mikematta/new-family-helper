@@ -28,6 +28,8 @@ That’s it. Leave Developer mode on; Chrome needs it for unpacked extensions.
    - **Not found:** the new-family form opens with what you searched already filled in. Fill in the family and click **Create family**, just as before.
    - Already know they're new? Click **+ New family** to skip the search.
 
+**Kids check-in report:** right-click the toolbar icon and choose **Open kids check-in report** (or click **Kids report** at the top of the form). One service at a time (9:00 / 11:00), refreshed every minute: each classroom with its kids (first name + last initial), kids registered today highlighted with **New registration · <date>**, and assigned teachers flagged if they haven't checked in. Read-only; it uses your own Planning Center sign-in. Not on Chrome? Use the [Kids Report page](report/) with the team password and its bookmark. To change that password (for example, to match the Planning Center password on the shared tablets), open the page and use **Change password** — it copies a new `report/lock.json` and walks you through pasting it in GitHub.
+
 If the form was hidden mid-way through a family, click the icon again on the same page and it comes back.
 
 If you are already signed in, that is a single click. If you are signed out, sign in when Planning Center asks, and the form should open after you land on the editor page. If it doesn’t, click the icon once more.
@@ -45,7 +47,7 @@ If Reload is missing, click **Remove**, then **Load unpacked** and choose the ne
 
 ## For the person who publishes a new version (Mike)
 
-1. Change the version in two places, using the same number: `manifest.json` (`"version": "1.5.0"`) and `form.js` (`var VERSION = '1.5.0';`).
+1. Change the version in two places, using the same number: `manifest.json` (`"version": "1.6.0"`) and `form.js` (`var VERSION = '1.6.0';`).
 2. Edit `version.json` in this folder: set `"version"` to that same number, write a short `"notes"` sentence, and put a download link in `"download"` (or leave it blank).
 3. Upload `version.json` to the host URL in `config.js`. Until that URL is set to a real file, the “new version” banner will not appear, which is fine.
 4. Zip the extension folder and share it with the team. Volunteers follow **Update to a new version** above.

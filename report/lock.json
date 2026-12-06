@@ -1,0 +1,6 @@
+{
+  "algo": "PBKDF2-SHA256",
+  "iterations": 600000,
+  "salt": "3258ac8715aa10d82df6e205f0140d3b",
+  "hash": "d769dc48ee8a52f49311c9c339a1116a169a905b5a11d1094027f4270e385f10"
+}

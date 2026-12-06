@@ -1,5 +1,5 @@
 {
-  "version": "1.5.0",
-  "notes": "Now starts with a search by last name, phone or email. Found families show everyone in the household and let you add a child or parent. No change for brand-new families.",
+  "version": "1.6.0",
+  "notes": "Adds the live Kids Check-In Report: right-click the toolbar button and choose Open kids check-in report (or tap Kids report in the form). See who's checked in to each classroom, kids marked New registration with today's date, and assigned teachers who haven't checked in.",
   "download": "https://github.com/mikematta/new-family-helper/raw/main/New-Family-Helper-Extension.zip"
 }
