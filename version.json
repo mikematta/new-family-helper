@@ -1,5 +1,5 @@
 {
-  "version": "1.6.0",
-  "notes": "Adds the live Kids Check-In Report: right-click the toolbar button and choose Open kids check-in report (or tap Kids report in the form). See who's checked in to each classroom, kids marked New registration with today's date, and assigned teachers who haven't checked in.",
+  "version": "1.7.0",
+  "notes": "Adds Edit for each person in a household: change a name, phone, email, birthdate, grade, medical note, gender or adult/child, review the changes, then save. Includes the live Kids Check-In Report from 1.6.",
   "download": "https://github.com/mikematta/new-family-helper/raw/main/New-Family-Helper-Extension.zip"
 }
