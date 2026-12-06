@@ -34,7 +34,7 @@ If you are already signed in, that is a single click. If you are signed out, sig
 
 ## Update to a new version
 
-When a new version is ready, the form will show a banner at the top (and the toolbar icon may show an **UP** badge). Nothing updates itself; that is a Chrome rule for this kind of install.
+When a new version is ready, the form will show a banner at the top (and the toolbar icon may show an **UP** badge). You can also click **Check for updates** next to the version at the top of the form, or click the toolbar button, to check right away instead of waiting. Nothing installs itself; that is a Chrome rule for this kind of install.
 
 1. Download the new zip and unzip it.
 2. Replace the old folder’s contents with the new files (or unzip over the same folder). The folder path Chrome already loaded should stay the same.
