@@ -22,8 +22,11 @@ That’s it. Leave Developer mode on; Chrome needs it for unpacked extensions.
 ## Use it at the check-in desk
 
 1. Sign in to Planning Center Check-Ins as you normally do.
-2. Click the **New Family** icon in the toolbar. The Planning Center editor page opens and the family form appears automatically. You do not need to click a second time.
-3. Fill in the family and click **Create family**, just as before.
+2. Click the **New Family** icon in the toolbar. The Planning Center editor page opens and the form appears automatically. You do not need to click a second time.
+3. The form opens on a **search**. Type the family's last name, phone number or email and press Search.
+   - **Found them:** you'll see each matching household with everyone in it. Click **Use this household**, then **Add a child** or **Add a parent / guardian**, fill in that person and click **Add to household**. You can add several people in a row.
+   - **Not found:** the new-family form opens with what you searched already filled in. Fill in the family and click **Create family**, just as before.
+   - Already know they're new? Click **+ New family** to skip the search.
 
 If the form was hidden mid-way through a family, click the icon again on the same page and it comes back.
 
@@ -42,7 +45,7 @@ If Reload is missing, click **Remove**, then **Load unpacked** and choose the ne
 
 ## For the person who publishes a new version (Mike)
 
-1. Change the version in two places, using the same number: `manifest.json` (`"version": "1.4.1"`) and `form.js` (`var VERSION = '1.4.1';`).
+1. Change the version in two places, using the same number: `manifest.json` (`"version": "1.5.0"`) and `form.js` (`var VERSION = '1.5.0';`).
 2. Edit `version.json` in this folder: set `"version"` to that same number, write a short `"notes"` sentence, and put a download link in `"download"` (or leave it blank).
 3. Upload `version.json` to the host URL in `config.js`. Until that URL is set to a real file, the “new version” banner will not appear, which is fine.
 4. Zip the extension folder and share it with the team. Volunteers follow **Update to a new version** above.

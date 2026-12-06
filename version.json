@@ -1,5 +1,5 @@
 {
-  "version": "1.4.1",
-  "notes": "New look matching The Met's website. No change to how it works.",
+  "version": "1.5.0",
+  "notes": "Now starts with a search by last name, phone or email. Found families show everyone in the household and let you add a child or parent. No change for brand-new families.",
   "download": "https://github.com/mikematta/new-family-helper/raw/main/New-Family-Helper-Extension.zip"
 }

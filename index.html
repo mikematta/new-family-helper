@@ -234,6 +234,7 @@
   .illo svg { display: block; max-width: 100%; height: auto; }
 
   .how ol { margin: 0; padding-left: 22px; }
+  .how ul { margin: 6px 0 0; padding-left: 20px; }
   .how li { margin: 8px 0; }
 
   .note {
@@ -301,7 +302,7 @@
       <a class="download" href="https://github.com/mikematta/new-family-helper/raw/main/New-Family-Helper-Extension.zip">
         <span class="arrow" aria-hidden="true">↓</span>Download the helper
       </a>
-      <p class="dl-note">Version 1.4.1 · a zip file for Google Chrome</p>
+      <p class="dl-note">Version 1.5.0 · a zip file for Google Chrome</p>
     </div>
 
     <section>
@@ -391,7 +392,7 @@
             <span class="n">4</span>
             <div>
               <h3>Load the unzipped folder</h3>
-              <p>Click <strong>Load unpacked</strong>, then choose the folder named <span class="folder-name">New-Family-Helper-Extension-v1.4.1</span>. That is the folder that contains <span class="folder-name">manifest.json</span>. If you see a folder inside a folder, pick the inner one with that file.</p>
+              <p>Click <strong>Load unpacked</strong>, then choose the folder named <span class="folder-name">New-Family-Helper-Extension-v1.5.0</span>. That is the folder that contains <span class="folder-name">manifest.json</span>. If you see a folder inside a folder, pick the inner one with that file.</p>
             </div>
           </div>
         </div>
@@ -401,7 +402,7 @@
             <text x="62" y="56" text-anchor="middle" font-size="10" font-family="Open Sans, Helvetica, Arial, sans-serif" fill="#fff" font-weight="600">Load unpacked</text>
             <rect x="124" y="28" width="82" height="58" rx="6" fill="#fff" stroke="#1B4758" stroke-width="2"/>
             <path d="M124 44h54c4 0 6-8 14-8h14v8" fill="#E8F4F6" stroke="#1B4758" stroke-width="2"/>
-            <text x="165" y="68" text-anchor="middle" font-size="7" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#062133">…Extension-v1.4.1</text>
+            <text x="165" y="68" text-anchor="middle" font-size="7" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#062133">…Extension-v1.5.0</text>
             <text x="165" y="80" text-anchor="middle" font-size="6.5" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#525252">manifest.json</text>
           </svg>
         </div>
@@ -437,8 +438,14 @@
       <h2>How to use it</h2>
       <ol>
         <li>Sign in to Planning Center in Chrome, the way you usually do at the check-in desk.</li>
-        <li>Click the <strong>New Family</strong> button in the toolbar. The family form opens on its own.</li>
-        <li>Fill in the family and click <strong>Create family</strong>.</li>
+        <li>Click the <strong>New Family</strong> button in the toolbar. The form opens on a search.</li>
+        <li>Search by last name, phone number or email.
+          <ul>
+            <li>If the family is already there, pick their household, then add a child or a parent / guardian.</li>
+            <li>If they aren’t, the new-family form opens with what you searched already filled in. Fill it in and click <strong>Create family</strong>, as before.</li>
+          </ul>
+        </li>
+        <li>Already know they’re new? Click <strong>+ New family</strong> to skip the search.</li>
       </ol>
     </section>
 
@@ -458,7 +465,7 @@
   <footer class="site-footer">
     <div class="inner">
       <p class="name">The Metropolitan Bible Church</p>
-      <p>For check-in volunteers · New Family Check-In Helper v1.4.1</p>
+      <p>For check-in volunteers · New Family Check-In Helper v1.5.0</p>
     </div>
     <div class="footer-bar">Install this only on church check-in computers that already use Planning Center.</div>
   </footer>
