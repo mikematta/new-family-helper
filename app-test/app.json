@@ -1,0 +1,9 @@
+{
+  "mode": "hosted",
+  "version": "1.8.0",
+  "script": "form-1.8.0.js",
+  "integrity": "sha384-JkTuMxizPk6DQjEG6cEg0t07M1mcZIywlZC8CJnbcbXwRDpLgLHaXPJDrVPHphtF",
+  "minLauncher": "1.8.0",
+  "message": "",
+  "notes": "mode: hosted (normal) | bundled (everyone uses the copy inside the extension) | off (form paused; message is shown). To roll back, set script/integrity/version to an older form-<ver>.js entry from git history, or set mode to bundled."
+}
