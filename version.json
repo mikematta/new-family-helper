@@ -1,5 +1,5 @@
 {
-  "version": "1.7.0",
-  "notes": "Adds Edit for each person in a household: change a name, phone, email, birthdate, grade, medical note, gender or adult/child, review the changes, then save. Includes the live Kids Check-In Report from 1.6.",
+  "version": "1.8.0",
+  "notes": "The New Family form now updates itself: each time you open it, it loads the newest version from the web (with a built-in copy if the internet is down). This is the last update you need to install by hand. Includes household editing from 1.7 and the Kids Check-In Report.",
   "download": "https://github.com/mikematta/new-family-helper/raw/main/New-Family-Helper-Extension.zip"
 }

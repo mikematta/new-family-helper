@@ -34,25 +34,19 @@ If the form was hidden mid-way through a family, click the icon again on the sam
 
 If you are already signed in, that is a single click. If you are signed out, sign in when Planning Center asks, and the form should open after you land on the editor page. If it doesn’t, click the icon once more.
 
-## Update to a new version
+## Updates (automatic from 1.8.0)
 
-When a new version is ready, the form will show a banner at the top (and the toolbar icon may show an **UP** badge). You can also click **Check for updates** next to the version at the top of the form, or click the toolbar button, to check right away instead of waiting. Nothing installs itself; that is a Chrome rule for this kind of install.
+From version 1.8.0 the form updates itself. Each time you click **New Family**, the extension loads the newest form from the web, so there is nothing to install on each computer when the form changes. The header shows the version number.
 
-1. Download the new zip and unzip it.
-2. Replace the old folder’s contents with the new files (or unzip over the same folder). The folder path Chrome already loaded should stay the same.
-3. Open `chrome://extensions`.
-4. Find **New Family Check-In Helper** and click **Reload**.
+If the newest form can't be downloaded (for example the internet is down), the extension opens the copy built into it instead. The header then says **built-in** and a yellow note explains why. It works the same. You can also right-click the toolbar icon and choose **Open New Family (built-in copy)** at any time.
 
-If Reload is missing, click **Remove**, then **Load unpacked** and choose the new folder again.
+Very rarely the extension itself (the folder you loaded in Chrome) needs a new version. The form then shows a banner and the toolbar icon may show an **UP** badge. To update: come back to the [install page](https://mikematta.github.io/new-family-helper/), download and unzip the new file over the same folder, open `chrome://extensions`, find **New Family Check-In Helper**, and click **Reload**.
 
-## For the person who publishes a new version (Mike)
+## For the person who publishes (Mike)
 
-1. Change the version in two places, using the same number: `manifest.json` (`"version": "1.7.0"`) and `form.js` (`var VERSION = '1.7.0';`).
-2. Edit `version.json` in this folder: set `"version"` to that same number, write a short `"notes"` sentence, and put a download link in `"download"` (or leave it blank).
-3. Upload `version.json` to the host URL in `config.js`. Until that URL is set to a real file, the “new version” banner will not appear, which is fine.
-4. Zip the extension folder and share it with the team. Volunteers follow **Update to a new version** above.
-
-To start sending version notices, put a real raw URL in `config.js` (the first setting in that file). A GitHub file’s “raw” link works. The extension only reads the version number, notes, and download link from that file. It will never run code from the web.
+- **Change the form:** edit `form.js`, bump `var VERSION`, run `node app-web/build.mjs app` and push the new `app/form-<version>.js` plus `app/app.json` to this repo. Every computer gets it the next time the form opens. Old `form-<version>.js` files stay on the site. Keep `/app-test/` for trying a change before release.
+- **Roll back a bad form:** revert `app/app.json` to the previous commit (it points to the previous `form-<version>.js`). Or set `"mode": "bundled"` so everyone uses the built-in copy, or `"mode": "off"` with a `"message"` to pause the form.
+- **Change the extension itself** (rare): bump `manifest.json`, update `version.json` and the [install page](index.html), zip the folder as `New-Family-Helper-Extension.zip`, and push. Computers still on 1.5–1.7 will then see the update banner.
 
 ## Troubleshooting
 
@@ -60,4 +54,4 @@ To start sending version notices, put a real raw URL in `config.js` (the first s
 - **Chrome says the extension is missing or could not be loaded.** The folder was moved or renamed. Load unpacked again and pick the folder.
 - **I still have the old bookmark.** You can leave it or delete it. The toolbar button replaces it.
 
-This extension only talks to Planning Center in your signed-in browser, and (if configured) to the version file described above. It can only do what your Planning Center account is already allowed to do.
+This extension only talks to Planning Center in your signed-in browser, and to mikematta.github.io / GitHub for the form and the version file. The form runs inside the Planning Center page with your own sign-in, so it can only do what your Planning Center account is already allowed to do.
