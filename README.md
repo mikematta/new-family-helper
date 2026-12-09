@@ -34,18 +34,21 @@ If the form was hidden mid-way through a family, click the icon again on the sam
 
 If you are already signed in, that is a single click. If you are signed out, sign in when Planning Center asks, and the form should open after you land on the editor page. If it doesn’t, click the icon once more.
 
-## Updates (automatic from 1.8.0)
+## Updates
 
-From version 1.8.0 the form updates itself. Each time you click **New Family**, the extension loads the newest form from the web, so there is nothing to install on each computer when the form changes. The header shows the version number.
+**The form updates itself.** From version 1.8.0, each time you click **New Family**, the extension loads the newest form from the web, so there is nothing to install on each computer when the form changes. The header shows the version number.
 
 If the newest form can't be downloaded (for example the internet is down), the extension opens the copy built into it instead. The header then says **built-in** and a yellow note explains why. It works the same. You can also right-click the toolbar icon and choose **Open New Family (built-in copy)** at any time.
 
-Very rarely the extension itself (the folder you loaded in Chrome) needs a new version. The form then shows a banner and the toolbar icon may show an **UP** badge. To update: come back to the [install page](https://mikematta.github.io/new-family-helper/), download and unzip the new file over the same folder, open `chrome://extensions`, find **New Family Check-In Helper**, and click **Reload**.
+**The kids report:** the phone and computer **bookmark** always loads the latest report by itself. The report opened from the extension (right-click the icon → **Open kids check-in report**) is built into the extension, so changes to it (like the date picker and filters in 1.8.1) arrive only with a new extension zip.
+
+When the extension itself needs an update, the form shows a banner and the toolbar icon may show an **UP** badge. To update: come back to the [install page](https://mikematta.github.io/new-family-helper/), download and unzip the new file over the same folder, open `chrome://extensions`, find **New Family Check-In Helper**, and click **Reload**.
 
 ## For the person who publishes (Mike)
 
 - **Change the form:** edit `form.js`, bump `var VERSION`, run `node app-web/build.mjs app` and push the new `app/form-<version>.js` plus `app/app.json` to this repo. Every computer gets it the next time the form opens. Old `form-<version>.js` files stay on the site. Keep `/app-test/` for trying a change before release.
 - **Roll back a bad form:** revert `app/app.json` to the previous commit (it points to the previous `form-<version>.js`). Or set `"mode": "bundled"` so everyone uses the built-in copy, or `"mode": "off"` with a `"message"` to pause the form.
+- **Change the kids report:** edit `extension/report-core.js`, run `node report-web/build-report.mjs report-test` to try it at `/report-test/`, then `node report-web/build-report.mjs report` and push `report/kids-report.js`. Bookmarks get it right away; the copy built into the extension needs a new zip.
 - **Change the extension itself** (rare): bump `manifest.json`, update `version.json` and the [install page](index.html), zip the folder as `New-Family-Helper-Extension.zip`, and push. Computers still on 1.5–1.7 will then see the update banner.
 
 ## Troubleshooting
